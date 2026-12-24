@@ -23,7 +23,30 @@ export default function Chat() {
     return () => window.removeEventListener("ask-bechedaw", show);
   }, []);
   useEffect(() => {
-    if (open) input.current?.focus();
+    if (!open) return;
+    const panel = input.current.closest(".assistant");
+    const viewport = window.visualViewport;
+    function fit() {
+      panel.style.setProperty(
+        "--vh",
+        Math.round(viewport?.height || innerHeight) + "px",
+      );
+      panel.style.setProperty("--top", (viewport?.offsetTop || 0) + "px");
+    }
+    function outside(e) {
+      if (!panel.contains(e.target) && !launcher.current?.contains(e.target))
+        toggle(false);
+    }
+    fit();
+    viewport?.addEventListener("resize", fit);
+    viewport?.addEventListener("scroll", fit);
+    document.addEventListener("pointerdown", outside);
+    if (innerWidth > 700) input.current.focus();
+    return () => {
+      viewport?.removeEventListener("resize", fit);
+      viewport?.removeEventListener("scroll", fit);
+      document.removeEventListener("pointerdown", outside);
+    };
   }, [open]);
   useEffect(() => {
     if (feed.current) feed.current.scrollTop = feed.current.scrollHeight;
@@ -171,10 +194,10 @@ export default function Chat() {
       )}
       <button
         ref={launcher}
-        hidden={open}
+        aria-label="Ask AI"
         className="askButton"
         aria-expanded={open}
-        onClick={() => toggle(true)}
+        onClick={() => toggle(!open)}
       >
         <Sparkles size={19} /> Ask AI
       </button>

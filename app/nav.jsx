@@ -1,3 +1,5 @@
+import Chat from "./chat";
+import { useEffect } from "react";
 import { ShoppingBag, Menu, Search, Heart } from "lucide-react";
 export function Logo() {
   return (
@@ -29,15 +31,33 @@ export const links = (
   </>
 );
 export default function Nav({ me }) {
+  useEffect(() => {
+    function dismiss(e) {
+      document.querySelectorAll("header details[open]").forEach((el) => {
+        if (e.key === "Escape" || !el.contains(e.target)) el.open = false;
+      });
+    }
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("keydown", dismiss);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("keydown", dismiss);
+    };
+  }, []);
+
   return (
     <header>
       <div className="wrap row">
         <Logo />
         <nav>{links}</nav>
         <SearchBar />
+        <Chat />
         {me ? (
-          <details>
-            <summary className="flex items-center gap-2">
+          <details className="accountMenu">
+            <summary
+              aria-label="Account menu"
+              className="flex items-center gap-2"
+            >
               {me.image && (
                 <img
                   alt=""
@@ -45,7 +65,7 @@ export default function Nav({ me }) {
                   src={me.image}
                 />
               )}
-              {me.name} ▾
+              <span>{me.name} ▾</span>
             </summary>
             <aside>
               <a
@@ -112,7 +132,7 @@ export default function Nav({ me }) {
           </>
         )}
         <details className="mobile">
-          <summary>
+          <summary aria-label="Navigation menu">
             <Menu />
           </summary>
           <aside>
