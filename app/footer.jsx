@@ -13,8 +13,10 @@ export default function Footer() {
           <a href="/terms">Terms</a>
         </div>
         <div>
-          <a href="https://github.com/kamrullab">GitHub</a> ·{" "}
-          <a href="https://x.com/">𝕏</a>
+          <a href="https://github.com/kamrullab">
+            Contact @kamrullab on GitHub
+          </a>{" "}
+          · <a href="https://x.com/">𝕏</a>
           <p>Get marketplace updates</p>
           <form
             onSubmit={(e) => {

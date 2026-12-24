@@ -67,7 +67,9 @@ export default function Nav({ me }) {
                 href={
                   me.role === "admin"
                     ? "/dashboard/admin/orders"
-                    : "/dashboard/user/orders"
+                    : me.sellerStatus === "approved"
+                      ? "/dashboard/seller/purchases"
+                      : "/dashboard/user/orders"
                 }
               >
                 Orders
@@ -77,7 +79,9 @@ export default function Nav({ me }) {
                   href={
                     me.role === "admin"
                       ? "/dashboard/admin/profile"
-                      : "/dashboard/user/profile"
+                      : me.sellerStatus === "approved"
+                        ? "/dashboard/seller/profile"
+                        : "/dashboard/user/profile"
                   }
                 >
                   Profile

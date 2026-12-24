@@ -15,3 +15,5 @@ Built with Next.js App Router, React, Tailwind CSS, DaisyUI, Motion and Lucide. 
 The server seeds admin@bechedaw.example, seller@bechedaw.example and user@bechedaw.example. Passwords are generated in the ignored server/.env.local-accounts for local development and server/.env.accounts for configured Atlas deployments. Credentials are shared privately.
 
 Without Atlas the public site shows a read-only preview with a separate admin login. Test checkout requires Stripe test credentials and a webhook. Gemini recommendations require a server API key. See the API README for setup.
+
+Download receipts from order history. Search the seller directory by application status and review pending requests from Applications.

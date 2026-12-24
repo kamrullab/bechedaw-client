@@ -50,7 +50,9 @@ export default function Market({ path }) {
             .catch(() => {}),
         api("auth/get-session")
           .then((s) => s?.user && api("me", null, true).then(user))
-          .catch(() => {}),
+          .catch((err) => {
+            if (page === "dashboard") throw err;
+          }),
         !page || page === "browse"
           ? api("listings" + (page ? q : "?featured=true")).then(set)
           : ["listing", "checkout"].includes(page)
@@ -64,15 +66,18 @@ export default function Market({ path }) {
   return (
     <>
       <Nav me={me} />
-      <main className="wrap">
+      <main
+        aria-busy={busy}
+        className={page === "dashboard" ? "wrap wide" : "wrap"}
+      >
         {busy && <progress className="progress progress-success" />}
         {error && (
           <div
             role="alert"
             className={
               ["Signed in", "Changes saved", "Account created"].includes(error)
-                ? "toast alert alert-success"
-                : "alert alert-error my-4"
+                ? "notice alert alert-success"
+                : "notice alert alert-error"
             }
           >
             {error}

@@ -39,9 +39,11 @@ export default function Overview({ data, me, seller }) {
           .map(([k, v]) => (
             <article key={k}>
               <small className="capitalize">
-                {k === "revenue" && me.role === "user"
+                {k === "revenue" && me.role !== "admin" && !seller
                   ? "Amount spent"
-                  : k.replace("awaitingShipment", "To ship")}
+                  : k
+                      .replace("awaitingShipment", "To ship")
+                      .replace("pendingApplications", "Pending applications")}
               </small>
               <h3>{k === "revenue" ? money(v) : v}</h3>
             </article>

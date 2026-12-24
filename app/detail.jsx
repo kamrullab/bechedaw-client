@@ -69,6 +69,7 @@ export default function Detail({ item: x, me, run, checkout }) {
               });
             }}
           >
+            <p>Test checkout only. Use a Stripe test card. No real payments.</p>
             <label className="grid my-5">
               Shipping address
               <textarea

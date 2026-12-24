@@ -419,3 +419,18 @@ meter {
     overflow-wrap: anywhere;
   }
 }
+.wrap.wide{width:94%;max-width:1620px}
+.notice{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:50;width:min(92vw,540px);box-shadow:0 8px 26px #132a2122}
+.dashboard>section:first-child{background:#eaf5ef;border-radius:18px;padding:18px;align-self:start}
+.dashboard h2{margin-top:10px}
+.record{overflow-wrap:anywhere}
+.recordTitle{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.recordTitle img{width:66px;height:66px;object-fit:cover;border-radius:12px}
+.recordTitle .badge{margin-left:auto}
+.recordFacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:15px;margin:18px 0;padding:16px 0;border-block:1px solid #dae7e1}
+.recordFacts dt{font-size:12px;font-weight:600;color:#50746c}
+.recordFacts dd{font-size:15px}
+.record .btn{margin:4px 6px 4px 0}
+.dashboard input,.dashboard select{max-width:100%}
+.dashboard .panel{margin:16px auto}
+@media(max-width:767px){.dashboard{grid-template-columns:minmax(0,1fr)}.dashboard>section:first-child{padding:14px}.dashboard>section:first-child img{float:left;margin-right:12px;width:44px;height:44px}.dashboard>section:first-child>div{flex-wrap:nowrap;overflow-x:auto;clear:both;margin-bottom:0}.recordTitle .badge{margin-left:0}.recordFacts{grid-template-columns:1fr 1fr}.dashboard .btn{white-space:normal;height:auto;min-height:40px}}
