@@ -1,25 +1,110 @@
-'use client'
-import {useState,useEffect} from 'react'
-import Dashboard from './dashboard'
-import Nav from './nav'
-import Footer from './footer'
-import {Hero,Steps} from './home'
-import Categories from './categories'
-import Cards from './cards'
-import Detail from './detail'
-import Filters from './filters'
-import Chat from './chat'
-import Account from './account'
-import Info from './info'
-import {api} from './api'
-export default function Market({path}){
-let [page='',id]=path,[me,user]=useState(null),[data,set]=useState(),[cats,list]=useState([]),[query,search]=useState(''),[error,warn]=useState(''),[busy,wait]=useState(true)
-async function run(fn){wait(true);warn('');try{await fn()}catch(e){warn(e.message)}finally{wait(false)}}
-useEffect(()=>{run(async()=>{
-let q=location.search;search(q)
-await Promise.all([api('categories').then(list),api('auth/get-session').then(s=>s?.user&&api('me',null,true).then(user)).catch(()=>{}),!page||page==='browse'?api('listings'+(page?q:'?featured=true')).then(set):page==='listing'?api('listings/'+id).then(set):null])
-})},[])
-let cards=<Cards {...{data,me,run}}/>,categories=<Categories cats={cats}/>
-return <><Nav me={me}/><main className="wrap">{busy&&<progress className="progress progress-success"/>}{error&&<div role="alert" className="alert alert-error my-4">{error}<button onClick={()=>warn('')}>×</button></div>}
-{!page?<><Hero/>{categories}<div className="row"><h2>Featured listings</h2><a href="/browse">View all ↗</a></div>{cards}<Steps/></>:page==='categories'?categories:page==='browse'?<><h2>Browse listings</h2><Filters {...{cats,query,count:data?.count}}/>{cards}</>:page==='listing'?<Detail item={data} {...{me,run}}/>:me&&['dashboard','sell'].includes(page)?<Dashboard {...{me,cats,run}} path={page==='sell'?(me.sellerStatus==='approved'?['dashboard','seller','listings','create']:['dashboard','user','become-seller']):path}/>:['login','register','sell','dashboard'].includes(page)?<Account register={['sell','register'].includes(page)} sell={page==='sell'} run={run}/>:<Info page={page}/>}</main><Footer/><Chat/></>}
-
+"use client";
+import { useState, useEffect } from "react";
+import Dashboard from "./dashboard";
+import Nav from "./nav";
+import Footer from "./footer";
+import { Hero, Steps } from "./home";
+import Categories from "./categories";
+import Cards from "./cards";
+import Detail from "./detail";
+import Filters from "./filters";
+import Chat from "./chat";
+import Account from "./account";
+import Info from "./info";
+import { api } from "./api";
+export default function Market({ path }) {
+  let [page = "", id] = path,
+    [me, user] = useState(null),
+    [data, set] = useState(),
+    [cats, list] = useState([]),
+    [query, search] = useState(""),
+    [error, warn] = useState(""),
+    [busy, wait] = useState(true);
+  async function run(fn) {
+    wait(true);
+    warn("");
+    try {
+      await fn();
+    } catch (e) {
+      warn(e.message);
+    } finally {
+      wait(false);
+    }
+  }
+  useEffect(() => {
+    run(async () => {
+      let q = location.search;
+      search(q);
+      await Promise.all([
+        api("categories").then(list),
+        api("auth/get-session")
+          .then((s) => s?.user && api("me", null, true).then(user))
+          .catch(() => {}),
+        !page || page === "browse"
+          ? api("listings" + (page ? q : "?featured=true")).then(set)
+          : page === "listing"
+            ? api("listings/" + id).then(set)
+            : null,
+      ]);
+    });
+  }, []);
+  let cards = <Cards {...{ data, me, run }} />,
+    categories = <Categories cats={cats} />;
+  return (
+    <>
+      <Nav me={me} />
+      <main className="wrap">
+        {busy && <progress className="progress progress-success" />}
+        {error && (
+          <div role="alert" className="alert alert-error my-4">
+            {error}
+            <button onClick={() => warn("")}>×</button>
+          </div>
+        )}
+        {!page ? (
+          <>
+            <Hero />
+            {categories}
+            <div className="row">
+              <h2>Featured listings</h2>
+              <a href="/browse">View all ↗</a>
+            </div>
+            {cards}
+            <Steps />
+          </>
+        ) : page === "categories" ? (
+          categories
+        ) : page === "browse" ? (
+          <>
+            <h2>Browse listings</h2>
+            <Filters {...{ cats, query, count: data?.count }} />
+            {cards}
+          </>
+        ) : page === "listing" ? (
+          <Detail item={data} {...{ me, run }} />
+        ) : me && ["dashboard", "sell"].includes(page) ? (
+          <Dashboard
+            {...{ me, cats, run }}
+            path={
+              page === "sell"
+                ? me.sellerStatus === "approved"
+                  ? ["dashboard", "seller", "listings", "create"]
+                  : ["dashboard", "user", "become-seller"]
+                : path
+            }
+          />
+        ) : ["login", "register", "sell", "dashboard"].includes(page) ? (
+          <Account
+            register={["sell", "register"].includes(page)}
+            sell={page === "sell"}
+            run={run}
+          />
+        ) : (
+          <Info page={page} />
+        )}
+      </main>
+      <Footer />
+      <Chat />
+    </>
+  );
+}
