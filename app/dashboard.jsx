@@ -25,7 +25,7 @@ export default function Dashboard({ me, path, cats, run }) {
   let tabs = [
     "overview",
     ...Object.keys(data).filter((k) => !["months", "inventory"].includes(k)),
-    "profile",
+    ...(me._id === "preview" ? [] : ["profile"]),
     ...(!seller && !admin ? ["become-seller"] : []),
   ];
   if (!tabs.includes(key)) return <Info page="unauthorized" />;
@@ -48,6 +48,11 @@ export default function Dashboard({ me, path, cats, run }) {
       </section>
       <section className="min-w-0">
         <h2 className="capitalize">{key}</h2>
+        {me._id === "preview" && (
+          <p className="alert">
+            Evaluation preview · Sample records are read-only.
+          </p>
+        )}
         {key === "overview" ? (
           <>
             <div className="cards">
@@ -109,7 +114,7 @@ export default function Dashboard({ me, path, cats, run }) {
                 Create listing
               </a>
             )}
-            {key === "categories" && (
+            {me._id !== "preview" && key === "categories" && (
               <Form
                 fields="name"
                 save={(b) =>
@@ -140,6 +145,7 @@ export default function Dashboard({ me, path, cats, run }) {
                       </div>
                     ))}
                   {admin &&
+                    me._id !== "preview" &&
                     {
                       users: ["ban", "unban", "promote"],
                       sellerApplications: ["approve", "reject"],

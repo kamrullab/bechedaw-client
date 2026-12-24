@@ -8,4 +8,5 @@ Run npm ci and npm run dev. Set API_URL=http://localhost:4000 in .env.local for 
 
 Built with Next.js App Router, React, Tailwind, DaisyUI, Motion and Lucide. Sample imagery from Unsplash.
 
-The public preview uses sample inventory. No admin, seller or buyer credentials have been provisioned. Auth, Stripe and Gemini require server configuration. See server README. Do not publish real credentials.
+The public preview uses sample inventory. Read-only admin preview credentials are shared privately. Seller and buyer credentials are not provisioned. Auth, Stripe and Gemini require server configuration. See server README. Do not publish real credentials.
+

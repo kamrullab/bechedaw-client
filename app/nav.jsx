@@ -40,8 +40,18 @@ export default function Nav({ me }) {
             <summary>{me.name} ▾</summary>
             <aside>
               <a href="/dashboard">Dashboard</a>
-              <a href="/dashboard/user/orders">My orders</a>
-              <a href="/dashboard/user/profile">Profile</a>
+              <a
+                href={
+                  me.role === "admin"
+                    ? "/dashboard/admin/orders"
+                    : "/dashboard/user/orders"
+                }
+              >
+                Orders
+              </a>
+              {me._id !== "preview" && (
+                <a href="/dashboard/user/profile">Profile</a>
+              )}
               <button
                 onClick={async () => {
                   await fetch("/api/auth/sign-out", {
