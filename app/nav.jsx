@@ -37,9 +37,32 @@ export default function Nav({ me }) {
         <SearchBar />
         {me ? (
           <details>
-            <summary>{me.name} ▾</summary>
+            <summary className="flex items-center gap-2">
+              {me.image && (
+                <img
+                  alt=""
+                  className="w-8 h-8 rounded-full object-cover"
+                  src={me.image}
+                />
+              )}
+              {me.name} ▾
+            </summary>
             <aside>
-              <a href="/dashboard">Dashboard</a>
+              <a
+                href={
+                  "/dashboard/" +
+                  (me.sellerStatus === "approved"
+                    ? "seller"
+                    : me.role === "admin"
+                      ? "admin"
+                      : "user")
+                }
+              >
+                Dashboard
+              </a>
+              {me.sellerStatus === "approved" && (
+                <a href="/dashboard/seller/listings">My Listings</a>
+              )}
               <a
                 href={
                   me.role === "admin"
@@ -50,7 +73,15 @@ export default function Nav({ me }) {
                 Orders
               </a>
               {me._id !== "preview" && (
-                <a href="/dashboard/user/profile">Profile</a>
+                <a
+                  href={
+                    me.role === "admin"
+                      ? "/dashboard/admin/profile"
+                      : "/dashboard/user/profile"
+                  }
+                >
+                  Profile
+                </a>
               )}
               <button
                 onClick={async () => {

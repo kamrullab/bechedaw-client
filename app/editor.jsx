@@ -2,11 +2,37 @@ import { conditions } from "./filters";
 import { values } from "./api";
 export function Form({ fields, record = {}, save, options = {} }) {
   return (
-    <form className="panel" onSubmit={(e) => save(values(e))}>
+    <form
+      className="panel"
+      onSubmit={async (e) => {
+        let body = values(e);
+        if (body.document) {
+          if (body.document.size > 1400000)
+            return alert("Upload a JPEG or PNG smaller than 1.4 MB");
+          const reader = new FileReader();
+          reader.onload = () => save({ ...body, document: reader.result });
+          reader.readAsDataURL(body.document);
+        } else save(body);
+      }}
+    >
       {fields.split(" ").map((k) => (
         <label className="grid gap-1" key={k}>
-          {k}
-          {options[k] ? (
+          {k === "extraImages"
+            ? "Extra HTTPS image links (comma separated)"
+            : k}
+          {k === "document" ? (
+            <>
+              <small>
+                JPEG or PNG up to 1.4 MB. Use a sample document for evaluation.
+              </small>
+              <input
+                type="file"
+                name={k}
+                required
+                accept="image/png,image/jpeg"
+              />
+            </>
+          ) : options[k] ? (
             <select defaultValue={record[k]} name={k}>
               {options[k].map((o) => (
                 <option key={o}>{o}</option>
@@ -14,10 +40,10 @@ export function Form({ fields, record = {}, save, options = {} }) {
             </select>
           ) : (
             <input
-              required
+              required={k !== "extraImages"}
               defaultValue={record[k]}
               type={
-                ["image", "document"].includes(k)
+                k === "image" && !record.image?.startsWith("/")
                   ? "url"
                   : ["price", "rating"].includes(k)
                     ? "number"
@@ -37,9 +63,18 @@ export function Form({ fields, record = {}, save, options = {} }) {
 export function Editor({ item, cats, send }) {
   return (
     <Form
-      fields="title description price category condition location image"
-      record={item}
-      save={(body) => send("inventory", { ...body, id: item?._id })}
+      fields="title description price category condition location image extraImages"
+      record={{ ...item, extraImages: item?.images?.slice(1).join(", ") }}
+      save={(body) =>
+        send("inventory", {
+          ...body,
+          extraImages: body.extraImages
+            .split(",")
+            .map((x) => x.trim())
+            .filter(Boolean),
+          id: item?._id,
+        })
+      }
       options={{ category: cats.map((x) => x.name), condition: conditions }}
     />
   );
