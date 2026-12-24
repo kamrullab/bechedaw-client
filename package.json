@@ -5,9 +5,9 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "next build --webpack",
-    "dev": "next dev",
-    "start": "next start"
+    "build": "node node_modules/next/dist/bin/next build --webpack",
+    "dev": "node node_modules/next/dist/bin/next dev",
+    "start": "node node_modules/next/dist/bin/next start"
   },
   "keywords": [],
   "author": "",
