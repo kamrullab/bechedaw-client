@@ -1,6 +1,6 @@
 import { MessageCircle, X } from "lucide-react";
 import { useState } from "react";
-import { api, values } from "./api";
+import { api, money, values } from "./api";
 export default function Chat() {
   let [open, set] = useState(false),
     [messages, add] = useState([]),
@@ -12,7 +12,18 @@ export default function Chat() {
           <h3>Bechedaw Assistant</h3>
           <p>Try “headphones under 5000”</p>
           {messages.map((m, i) => (
-            <p key={i}>{m}</p>
+            <div key={i}>
+              <p>{m.answer || m}</p>
+              {m.matches?.map((x) => (
+                <a
+                  className="block underline mb-3"
+                  key={x.id}
+                  href={"/listing/" + x.id}
+                >
+                  {x.title} · {money(x.price)} · {x.condition} · {x.location}
+                </a>
+              ))}
+            </div>
           ))}
           {busy && "Searching…"}
           <form
@@ -22,7 +33,10 @@ export default function Chat() {
               wait(true);
               add([...messages, body.question]);
               try {
-                let { answer } = await api("assistant", body);
+                let answer = await api("assistant", {
+                  ...body,
+                  history: messages.map((m) => m.answer || m),
+                });
                 add((a) => [...a, answer]);
               } catch {
                 add((a) => [...a, "Please try again"]);
