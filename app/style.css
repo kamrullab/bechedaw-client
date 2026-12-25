@@ -1213,3 +1213,117 @@ main:has(> .authCard) + footer { margin-top: 0; }
   .signup .authSwitch { font-size: 13px; }
   .signup .passwordField input::placeholder { color: transparent; }
 }
+
+header .mobile summary { width: 40px; border-radius: 12px; }
+.mobile[open] summary { background: #e4f6ef; color: #006953; }
+.mobile:not([open]) summary svg:last-child,
+.mobile[open] summary svg:first-child { display: none; }
+header .mobile aside {
+  width: min(282px, 91vw);
+  top: 100%;
+  padding: 10px;
+  gap: 2px;
+  border: 1px solid #dbe9e3;
+  box-shadow: 0 14px 40px #082f2826;
+  overscroll-behavior: contain;
+}
+.mobile aside a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: 10px;
+}
+.mobile aside a svg { width: 19px; height: 19px; color: #00765e; }
+.mobile aside a:is(:hover,:focus-visible) { background: #eaf7f1; color: #005644; }
+.mobile aside .search { margin-bottom: 5px; padding: 10px; font-size: 14px; }
+.mobile aside .menuLogin { background: #006953; color: white; justify-content: center; margin-top: 4px; }
+.mobile aside .menuLogin svg { color: inherit; }
+@media (min-width: 901px) {
+  header .mobile .search { display: none; }
+}
+@media (min-width: 701px) {
+  .mobile aside .menuLogin { display: none; }
+}
+
+main:has(> .infoSheet) {
+  min-height: calc(100svh - 81px);
+  display: grid;
+  align-content: center;
+  grid-template-columns: minmax(0,1fr);
+  padding-block: 24px;
+}
+main:has(> .infoSheet) + footer { margin-top: 0; }
+.infoSheet {
+  display: grid;
+  grid-template-columns: 46fr 54fr;
+  max-width: 1100px;
+  width: 100%;
+  margin: auto;
+  background: white;
+  border: 1px solid #dbe6df;
+  box-shadow: 0 14px 48px #103d340c;
+  border-radius: 26px;
+  overflow: hidden;
+}
+.infoIntro {
+  --accent: #ffda39;
+  --ink: #103d34;
+  background: radial-gradient(circle at 100% 105%, #ffffff38 0 17%, transparent 17.3% 23%, #ffffff30 23.3% 29%, transparent 29.3%), var(--accent);
+  color: var(--ink);
+  padding: clamp(24px, 3.5vw, 50px);
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+  gap: 18px;
+}
+.contact .infoIntro { --accent: #084c40; --ink: white; }
+.terms .infoIntro { --accent: #d6f4e7; }
+.infoLabel { display: flex; align-items: center; gap: 9px; text-transform: uppercase; font-size: 12px; font-weight: 700; letter-spacing: .09em; }
+.infoIntro h1 { margin: 0; font-size: clamp(34px, 3.6vw, 52px); text-wrap: balance; }
+.infoSheet p { margin: 0; color: inherit; line-height: 1.5; }
+.infoIntro a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 17px;
+  background: #103d34;
+  color: white;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.contact .infoIntro a { background: #ffda39; color: #103d34; }
+.infoIntro a:hover { text-decoration: underline; }
+.infoRows { display: grid; align-content: center; padding: 14px clamp(18px, 2.6vw, 40px); }
+.infoRows > * {
+  display: flex;
+  gap: 14px;
+  padding: 22px 0;
+  align-items: flex-start;
+}
+.infoRows > * + * { border-top: 1px solid #dbe6df; }
+.infoRows > * > span { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 14px; background: #e4f7ef; color: #006953; }
+.infoRows > :nth-child(2) > span { background: #fff4ca; }
+.infoRows > :nth-child(3) > span { background: #f1edff; }
+.infoRows h2 { margin: 0 0 6px; font-size: 19px; letter-spacing: -.025em; }
+.infoRows p { font-size: 15px; color: #49655e; }
+.infoRows a > svg { flex: none; margin-left: auto; }
+@media (max-width: 760px) {
+  main:has(> .infoSheet) { padding-block: 14px 68px; }
+  .infoSheet { grid-template-columns: minmax(0,1fr); border-radius: 20px; }
+  .infoIntro { padding: 20px; gap: 10px; }
+  .infoIntro h1 { font-size: 29px; }
+  .infoIntro a { padding: 10px 14px; }
+  .infoRows { padding: 3px 14px; }
+  .infoRows > * { padding: 14px 0; gap: 10px; }
+  .infoRows > * > span { width: 32px; height: 32px; border-radius: 10px; }
+  .infoRows h2 { font-size: 17px; }
+  .infoSheet p { font-size: 14px; line-height: 1.4; }
+}
+@media (min-width: 761px) and (max-height: 650px) {
+  .infoIntro { padding: 24px; gap: 12px; }
+  .infoIntro h1 { font-size: 36px; }
+  .infoRows > * { padding: 14px 0; }
+}

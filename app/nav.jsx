@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Menu, Search, Heart } from "lucide-react";
+import { Menu, Search, House, LayoutGrid, Tags, Info, Mail, FileText, LogIn, X } from "lucide-react";
 export function Logo() {
   return (
     <a href="/" className="logo">
@@ -131,12 +131,17 @@ export default function Nav({ me }) {
         )}
         <details className="mobile">
           <summary aria-label="Navigation menu">
-            <Menu />
+            <Menu /><X />
           </summary>
           <aside>
-            {links}
             <SearchBar />
-            {!me && <a href="/login">Login</a>}
+            <a href="/"><House />Home</a>
+            <a href="/browse"><Tags />Browse listings</a>
+            <a href="/categories"><LayoutGrid />Categories</a>
+            <a href="/about"><Info />About us</a>
+            <a href="/contact"><Mail />Contact</a>
+            <a href="/terms"><FileText />Terms</a>
+            {!me && <a className="menuLogin" href="/login"><LogIn />Login</a>}
           </aside>
         </details>
       </div>
