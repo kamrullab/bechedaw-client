@@ -7,10 +7,10 @@ import {
   Microwave,
   Boxes,
 } from "lucide-react";
-export default function Categories({ cats }) {
+export default function Categories({ cats, standalone }) {
   return (
     <>
-      <h2>Popular categories</h2>
+      {standalone ? <h1 className="pageTitle">Popular categories</h1> : <h2>Popular categories</h2>}
       <div className="cats">
         {cats.map(({ name }) => {
           const Icon =
@@ -33,3 +33,4 @@ export default function Categories({ cats }) {
     </>
   );
 }
+
