@@ -1,10 +1,10 @@
 import { useEffect } from "react";
-import { ShoppingBag, Menu, Search, Heart } from "lucide-react";
+import { Menu, Search, Heart } from "lucide-react";
 export function Logo() {
   return (
     <a href="/" className="logo">
-      <ShoppingBag size={30} />
-      Bechedaw<span>.com</span>
+      <img src="/favicon.svg" width="34" height="34" alt="" />
+      <span>Beche<em>daw</em></span>
     </a>
   );
 }

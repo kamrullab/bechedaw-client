@@ -52,15 +52,12 @@ nav {
   letter-spacing: -1px;
   gap: 0;
 }
-.logo span,
-.logo svg,
+
 strong,
 .product b {
   color: #008369;
 }
-.logo svg {
-  margin-right: 7px;
-}
+
 .button {
   background: #006953;
   color: white;
@@ -396,7 +393,7 @@ button {
     break-inside: avoid;
   }
   article:before {
-    content: "Bechedaw.com  /  Payment receipt";
+    content: "Bechedaw  /  Payment receipt";
     font-size: 24px;
     font-weight: bold;
   }
@@ -930,10 +927,7 @@ header .button {
   header .logo {
     font-size: 18px;
   }
-  header .logo svg {
-    width: 23px;
-    margin-right: 3px;
-  }
+
   header .mobile summary {
     width: 32px;
   }
@@ -986,9 +980,7 @@ header .button {
   }
 }
 @media (max-width: 390px) {
-  header .logo span {
-    display: none;
-  }
+
 
   .heroBox .button {
     padding: 10px 8px;
@@ -1079,4 +1071,72 @@ header .button {
     transform-origin: right bottom;
     animation: chatEnter .22s ease-out;
   }
+}
+
+.logo {
+  width: fit-content;
+  gap: .3em;
+  letter-spacing: -.065em;
+  color: #103d34;
+  font-family: "Arial Black", Arial, sans-serif;
+  line-height: 1;
+}
+.logo img { width: 1.35em; height: 1.35em; }
+.logo em { color: #008369; font-style: normal; }
+.siteFooter {
+  background: #093b33;
+  color: #c3ded5;
+  padding: 0;
+  font-size: 14px;
+}
+.siteFooter .logo, .siteFooter h3 { color: white; }
+.siteFooter .logo em, .siteFooter small svg { color: #ffda39; }
+.footerGrid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr .9fr 1.5fr;
+  gap: 32px;
+  padding: 52px 0 40px;
+}
+.footerGrid > div { min-width: 0; }
+.footerGrid p { color: inherit; margin: 14px 0; max-width: 29ch; }
+.footerGrid small { gap: 6px; color: inherit; font-size: 13px; }
+.footerGrid h3 { margin: 4px 0 16px; font-size: 16px; letter-spacing: -.02em; }
+.footerGrid a:not(.logo) { display: block; width: fit-content; padding: 4px 0; }
+.siteFooter a:hover { color: #ffda39; }
+.siteFooter form {
+  align-items: center;
+  background: white;
+  padding: 4px;
+  border-radius: 14px;
+  max-width: 370px;
+}
+.siteFooter input { background: white; color: #103d34; border: none; padding: 8px; min-width: 0; font-size: 16px; }
+.siteFooter form button {
+  display: grid;
+  place-items: center;
+  background: #ffda39;
+  border-radius: 11px;
+  width: 42px;
+  height: 42px;
+  color: #093b33;
+}
+.footerBase {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  padding: 22px 74px 24px 0;
+  border-top: 1px solid #ffffff30;
+  font-size: 13px;
+}
+.footerBase span { margin-right: auto; }
+.footerBase a:last-child { font-size: 19px; color: white; }
+@media (max-width: 960px) {
+  .footerGrid { grid-template-columns: repeat(2,minmax(0,1fr)); padding: 34px 0; gap: 26px 16px; }
+  .footerGrid > div:last-child { grid-area: 1 / 2; }
+}
+@media (max-width: 620px) {
+  .footerGrid > div:first-child, .footerGrid > div:last-child { grid-area: auto / 1 / auto / -1; }
+  .footerGrid h3 { margin-bottom: 10px; }
+  .footerBase span { width: 100%; }
 }
