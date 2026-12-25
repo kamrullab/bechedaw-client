@@ -214,13 +214,14 @@ export default function Chat() {
         ref={launcher}
         hidden={open}
         aria-haspopup="dialog"
+        title="Ask AI"
         aria-label="Ask AI"
         className="askButton"
         aria-expanded={open}
         onClick={() => toggle(!open)}
       >
         <Buddy />
-        <span>Ask AI</span>
+
       </button>
     </div>
   );
