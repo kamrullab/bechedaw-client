@@ -11,7 +11,7 @@ export function Logo() {
 export function SearchBar() {
   return (
     <form action="/browse" className="search">
-      
+
       <input
         name="q"
         type="search"

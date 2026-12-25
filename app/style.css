@@ -1477,3 +1477,13 @@ header .search:focus-within, .catalogTools :is(input,select):focus-visible {
   .sellerInfo { padding: 8px 12px; margin: 10px 0; }
   .sellerInfo p { margin-block: 0; }
 }
+@media (max-width: 820px) {
+  .catalogTools .button { width: 100%; grid-row: 4; }
+  #moreFilters { grid-row: 3; }
+  .catalogTools:has(#moreFilters[hidden]) .button { grid-row: 3; }
+  .catalogResults { grid-row: auto; }
+}
+@media (max-width: 740px) {
+  .itemLayout img.itemPicture { height: clamp(156px,28svh,310px); }
+  .itemFacts > .button { width: calc(100% - 40px); }
+}

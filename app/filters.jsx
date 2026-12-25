@@ -32,6 +32,10 @@ export default function Filters({ cats, query, count }) {
         </select>
         <button className="filterToggle" type="button" aria-expanded={expanded} aria-controls="moreFilters"
           onClick={e => {
+            const { min, max } = e.currentTarget.form.elements;
+            if (expanded && max.value && Number(min.value) > Number(max.value)) {
+              max.setCustomValidity("Maximum must be at least the minimum");
+            }
             if (!expanded || e.currentTarget.form.reportValidity()) expand(!expanded);
           }}>
           <SlidersHorizontal size={17} /> Filters {active || ""}

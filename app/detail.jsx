@@ -47,7 +47,7 @@ export default function Detail({ item: x, me, run, checkout }) {
         </h1>
         <strong>{money(x.price)}</strong>
         <p>{x.description}</p>
-        <div className="itemMeta"><MapPin size={16} />{x.location}<Eye size={16} />{x.views} views</div>
+        <div className="itemMeta"><MapPin size={16} />{x.location}<Eye size={16} />{x.views} {x.views === 1 ? "view" : "views"}</div>
         {x.seller && (
           <article className="sellerInfo">
             <b><BadgeCheck size={18} />{x.seller.businessName || x.seller.name}</b>
