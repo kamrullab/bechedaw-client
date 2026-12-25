@@ -34,6 +34,7 @@ export default async function Page({ params, searchParams }) {
   }
   const [initial, categories] = await Promise.all([
     !page ? readPublic("listings?featured=true") :
+      page === "categories" ? readPublic("listings") :
       page === "browse" ? readPublic("listings?" + query) : meta.item,
     !page || page === "browse" || page === "categories" ? readPublic("categories") : undefined,
   ]);
@@ -45,4 +46,3 @@ export default async function Page({ params, searchParams }) {
     <Market path={path} initial={initial} categories={categories} initialQuery={query.toString()} />
   </>;
 }
-

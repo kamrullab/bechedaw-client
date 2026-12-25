@@ -54,7 +54,7 @@ export default function Market({ path, initial, categories, initialQuery }) {
           .catch((err) => {
             if (page === "dashboard") throw err;
           }),
-        initial ? null : !page || page === "browse"
+        initial ? null : page === "categories" ? api("listings").then(set) : !page || page === "browse"
           ? api("listings" + (page ? q : "?featured=true")).then(set)
           : ["listing", "checkout"].includes(page)
             ? api("listings/" + id).then(set)
@@ -109,7 +109,14 @@ export default function Market({ path, initial, categories, initialQuery }) {
             )}
           </>
         ) : page === "categories" ? (
-          categoryLinks
+          <>
+            {categoryLinks}
+            <div className="row latestHeading">
+              <h2>Latest listings</h2>
+              <a href="/browse">View all ↗</a>
+            </div>
+            {cards}
+          </>
         ) : page === "browse" ? (
           <>
             <h1 className="pageTitle">Browse listings</h1>

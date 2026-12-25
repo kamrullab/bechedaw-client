@@ -1,8 +1,12 @@
 import { api, values } from "./api";
+import { useState } from "react";
+import { Eye, EyeOff, ArrowRight } from "lucide-react";
+
 export default function Account({ register, sell, run }) {
+  const [visible, reveal] = useState(false);
   return (
     <form
-      className="panel"
+      className={register ? "authCard signup" : "authCard"}
       onSubmit={(e) => {
         let { role, ...body } = values(e);
         run(async () => {
@@ -19,45 +23,47 @@ export default function Account({ register, sell, run }) {
         });
       }}
     >
-      <h2>{register ? "Create account" : "Welcome back"}</h2>
+      <div className="authTitle">
+        <img src="/favicon.svg" alt="" width="40" height="40" />
+        <h1 className="pageTitle">{register ? "Create account" : "Welcome back"}</h1>
+      </div>
       {register && (
         <>
-          <input
-            required
-            minLength={2}
-            maxLength={100}
-            name="name"
-            placeholder="Full name"
-          />
-          <input
-            type="url"
-            name="image"
-            pattern="https://.+"
-            placeholder="HTTPS profile photo URL"
-            required
-          />
-          <select name="role" defaultValue={sell ? "seller" : "user"}>
-            <option value="user">I want to Buy</option>
-            <option value="seller">I want to Sell</option>
-          </select>
+          <label>Full name
+            <input required minLength={2} maxLength={100} name="name" autoComplete="name" placeholder="Your name" />
+          </label>
+          <label>Account type
+            <select name="role" defaultValue={sell ? "seller" : "user"}>
+              <option value="user">I want to buy</option>
+              <option value="seller">I want to sell</option>
+            </select>
+          </label>
+          <label>Profile photo URL
+            <input type="url" name="image" pattern="https://.+" placeholder="https://…" required />
+          </label>
         </>
       )}
-      <input required type="email" name="email" placeholder="Email" />
-      <input
-        required
-        name="password"
-        type="password"
-        minLength={6}
-        pattern={register ? "(?=.*[a-z])(?=.*[A-Z]).{6,}" : undefined}
-        placeholder="Password"
-      />
-      {register && (
-        <small>6+ characters including uppercase and lowercase letters</small>
-      )}
-      <button className="button">{register ? "Register" : "Login"}</button>
-      <a href={register ? "/login" : "/register"}>
-        {register ? "Already registered? Login" : "Create account"}
-      </a>
+      <label>Email
+        <input required type="email" name="email" autoComplete="email" placeholder="you@example.com" />
+      </label>
+      <label className="authWide">Password
+        <span className="passwordField">
+          <input required name="password" type={visible ? "text" : "password"}
+            autoComplete={register ? "new-password" : "current-password"}
+            minLength={6} pattern={register ? "(?=.*[a-z])(?=.*[A-Z]).{6,}" : undefined}
+            placeholder="Enter password" />
+          <button type="button" aria-label={visible ? "Hide password" : "Show password"}
+            onClick={() => reveal(!visible)}>
+            {visible ? <EyeOff size={18} /> : <Eye size={18} />}
+          </button>
+        </span>
+        {register && <small>Use 6+ characters with uppercase and lowercase letters.</small>}
+      </label>
+      <button className="button authWide">{register ? "Create account" : "Login"} <ArrowRight size={18} /></button>
+      <div className="authSwitch authWide">
+        {register ? "Already registered? " : "New to Bechedaw? "}
+        <a href={register ? "/login" : "/register"}>{register ? "Login" : "Create account"}</a>
+      </div>
     </form>
   );
 }

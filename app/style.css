@@ -1148,3 +1148,61 @@ main section img[src^="/catalog/"],
   background: #f3f5f2;
   padding: 5%;
 }
+
+.latestHeading { margin: 32px 0 18px; }
+.latestHeading h2 { margin: 0; }
+.latestHeading a, .authSwitch a { color: #006953; font-weight: bold; }
+main:has(> .authCard) {
+  width: 100%;
+  min-height: calc(100svh - 81px);
+  display: grid;
+  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 16px;
+  background: radial-gradient(ellipse at 18% 10%, #fff5ca, transparent 48%),
+              radial-gradient(ellipse at 90% 90%, #d6f5e8, transparent 55%), #f5faf6;
+}
+main:has(> .authCard) + footer { margin-top: 0; }
+.authCard {
+  width: min(100%, 410px);
+  border: 1px solid #d9e7df;
+  border-radius: 24px;
+  background: white;
+  box-shadow: 0 16px 48px #103d3412;
+  padding: 26px;
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 14px;
+}
+.authTitle, .authWide { grid-column: 1/-1; }
+.authTitle, .authSwitch { text-align: center; }
+.authTitle img { margin: 0 auto 10px; }
+.authTitle h1.pageTitle { font-size: 28px; margin: 0; }
+.authCard label { display: grid; gap: 4px; font-size: 13px; font-weight: 600; min-width: 0; }
+.authCard :is(input,select) {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 8px 11px;
+  font-size: 16px;
+  font-weight: 400;
+}
+.authCard :is(input,select):focus { outline: 2px solid #008369; background: white; }
+.passwordField { position: relative; }
+.passwordField input { padding-right: 44px; }
+.passwordField button { position: absolute; inset: 0 0 0 auto; width: 42px; display: grid; place-items: center; color: #42645b; }
+.authCard .button { width: 100%; justify-content: center; padding: 10px; }
+.authSwitch, .authCard small { font-weight: 400; font-size: 14px; color: #48615b; }
+.authCard small { font-size: 12px; }
+@media (min-width: 620px) {
+  .authCard.signup { width: min(100%, 570px); grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-height: 680px), (max-width: 619px) {
+  .authCard { padding: 16px; gap: 9px; }
+  .authTitle { display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .authTitle img { margin: 0; width: 30px; }
+  .authTitle h1.pageTitle { font-size: 23px; }
+}
+@media (max-width: 710px) {
+  main:has(> .authCard) { min-height: calc(100svh - 67px); padding: 12px 12px 68px; }
+}
