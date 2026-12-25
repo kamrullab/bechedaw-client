@@ -8,7 +8,7 @@ import { Hero, Steps } from "./home";
 import Categories from "./categories";
 import Cards from "./cards";
 import Detail from "./detail";
-import Filters from "./filters";
+import Filters, { Pages } from "./filters";
 
 import Account from "./account";
 import Info from "./info";
@@ -119,9 +119,13 @@ export default function Market({ path, initial, categories, initialQuery }) {
           </>
         ) : page === "browse" ? (
           <>
-            <h1 className="pageTitle">Browse listings</h1>
+            <div className="browseTitle">
+              <h1 className="pageTitle">Browse listings</h1>
+              <button onClick={() => window.dispatchEvent(new Event("ask-bechedaw"))}>✦ Ask AI</button>
+            </div>
             <Filters {...{ cats, query, count: data?.count }} />
             {cards}
+            <Pages query={query} count={data?.count} />
           </>
         ) : ["listing", "checkout"].includes(page) ? (
           error && !data ? (

@@ -1,4 +1,4 @@
-import { MapPin, Heart } from "lucide-react";
+import { MapPin, Heart, ArrowUpRight } from "lucide-react";
 import { money, api } from "./api";
 export default function Cards({ data, me, run }) {
   if (!data) return <div className="skeleton h-64" />;
@@ -9,7 +9,7 @@ export default function Cards({ data, me, run }) {
         {data.items.map((x) => (
           <article className="product" key={x._id}>
             <a href={"/listing/" + x._id}>
-              <img loading="lazy" src={x.images[0]} alt={x.title} />
+              <div className="cardPhoto"><img loading="lazy" src={x.images[0]} alt={x.title} /></div>
               <em>{x.condition}</em>
               <div className="info">
                 <small>{x.category}</small>
@@ -19,11 +19,12 @@ export default function Cards({ data, me, run }) {
                 <small>
                   <MapPin size={14} /> {x.location}
                 </small>
-                <b>View Details ↗</b>
+                <b>View Details <ArrowUpRight size={16} /></b>
               </div>
             </a>
             <button
               aria-label="Save listing"
+              aria-pressed={!!me?.wishlist?.includes(x._id)}
               onClick={() =>
                 me
                   ? run(async () => {

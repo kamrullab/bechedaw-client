@@ -1,20 +1,34 @@
 import { money, api, values } from "./api";
+import { MapPin, Eye, BadgeCheck, Link2, ChevronRight } from "lucide-react";
 import { useState } from "react";
 export default function Detail({ item: x, me, run, checkout }) {
   const [index, select] = useState(0);
+  const [copy, setCopy] = useState("Copy link");
   if (!x) return <div className="skeleton h-80" />;
   return (
-    <section className="grid md:grid-cols-2 gap-8 my-10">
+    <>
+      <div className="itemTrail">
+        <a href="/browse">Browse</a><ChevronRight size={15} />
+        <a href={"/browse?category=" + encodeURIComponent(x.category)}>{x.category}</a>
+        <button onClick={async () => {
+          try {
+            await navigator.clipboard.writeText(location.origin + "/listing/" + x._id);
+            setCopy("Copied!");
+          } catch { setCopy("Copy failed"); }
+          setTimeout(() => setCopy("Copy link"), 2200);
+        }}><Link2 size={16} /><span aria-live="polite">{copy}</span></button>
+      </div>
+      <section className="itemLayout">
       <div>
         <img
-          className="w-full rounded-3xl aspect-[4/3] object-cover"
+          className="itemPicture"
           src={x.images[index]}
           alt={x.title}
         />
         {x.images.length > 1 && (
-          <div className="flex gap-2 my-2">
+          <div className="flex flex-wrap gap-2 my-2">
             {x.images.map((src, i) => (
-              <button key={i} onClick={() => select(i)}>
+              <button key={i} aria-pressed={i === index} onClick={() => select(i)}>
                 <img
                   className="rounded-lg object-cover w-16 h-16"
                   src={src}
@@ -25,20 +39,20 @@ export default function Detail({ item: x, me, run, checkout }) {
           </div>
         )}
       </div>
-      <div>
-        {x.category} · {x.condition}
+      <div className="itemFacts">
+        <div className="itemBadges"><span>{x.category}</span><span>{x.condition}</span></div>
         <h1 className="pageTitle">
           {checkout ? "Confirm order · " : ""}
           {x.title}
         </h1>
         <strong>{money(x.price)}</strong>
         <p>{x.description}</p>
-        {x.location} · {x.views} views
+        <div className="itemMeta"><MapPin size={16} />{x.location}<Eye size={16} />{x.views} views</div>
         {x.seller && (
-          <article className="my-5">
-            <b>{x.seller.businessName || x.seller.name} · Verified seller</b>
+          <article className="sellerInfo">
+            <b><BadgeCheck size={18} />{x.seller.businessName || x.seller.name}</b>
             <p>
-              {x.seller.count
+              Verified seller · {x.seller.count
                 ? x.seller.rating.toFixed(1) +
                   " ★ · " +
                   x.seller.count +
@@ -47,7 +61,7 @@ export default function Detail({ item: x, me, run, checkout }) {
             </p>
           </article>
         )}
-        {x.isSample && <p>Sample product for Stripe test mode only.</p>}
+        {x.isSample && <small>Demo listing · Stripe test payments only</small>}
         {!me ? (
           <a className="button mt-5" href="/login">
             Sign in to buy
@@ -91,6 +105,6 @@ export default function Detail({ item: x, me, run, checkout }) {
         ))}
       </div>
     </section>
+    </>
   );
 }
-

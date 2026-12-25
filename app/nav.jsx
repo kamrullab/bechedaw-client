@@ -11,12 +11,14 @@ export function Logo() {
 export function SearchBar() {
   return (
     <form action="/browse" className="search">
-      <Search size={20} />
+      
       <input
         name="q"
-        placeholder="Search pre-loved finds…"
+        type="search"
+        placeholder="Search products"
         aria-label="Search listings"
       />
+      <button aria-label="Search products"><Search size={17} /></button>
     </form>
   );
 }

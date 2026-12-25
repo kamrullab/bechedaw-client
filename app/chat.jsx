@@ -87,6 +87,17 @@ export default function Chat() {
       );
     input.current.value = "";
     set((old) => [...old.slice(-18), { question }]);
+    const greeting = question.toLowerCase().replace(/[!?.,।👋\s]+/gu, " ").trim();
+    if (/^(hi+|hello+|hey+|help|help me|start|salam|assalamu alaikum|হাই|হ্যালো|হেলো|সালাম|আসসালামু আলাইকুম|সাহায্য|👋|)$/.test(greeting)) {
+      const bangla = /[অ-৿]/.test(question);
+      set(old => [...old, {
+        answer: bangla
+          ? "হ্যালো! কীভাবে সাহায্য করতে পারি? পণ্য খুঁজতে নাম, বাজেট আর এলাকা লিখুন। কেনা, বিক্রি বা পেমেন্ট নিয়েও প্রশ্ন করতে পারেন।"
+          : "Hi! How can I help? Tell me the item, budget and area, or ask about buying, selling or payments.",
+        suggestions: bangla ? ["ঢাকায় সাইকেল চাই", "কীভাবে বিক্রি করব?"] : ["Headphones under BDT 5,000", "How do I buy?"],
+      }]);
+      return;
+    }
     wait(true);
     try {
       const result = await api("assistant", { question, history });
@@ -140,7 +151,7 @@ export default function Chat() {
           <div ref={feed} className="botFeed" role="log" aria-live="polite">
             {!messages.length && (
               <>
-                <h3>What are you looking for?</h3>
+                <h3>How can I help?</h3>
                 <p>
                   Tell me your budget and neighborhood. I’ll search available
                   listings.
@@ -156,6 +167,9 @@ export default function Chat() {
             {messages.map((m, i) => (
               <div key={i} className={m.question ? "question" : "reply"}>
                 {m.question || m.answer}
+                {i === messages.length - 1 && m.suggestions?.map(q => (
+                  <button key={q} className="chip" onClick={() => ask(q)}>{q}<ArrowUpRight size={15} /></button>
+                ))}
                 {m.matches?.map((x) => (
                   <a
                     className="botItem"
