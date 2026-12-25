@@ -1327,3 +1327,16 @@ main:has(> .infoSheet) + footer { margin-top: 0; }
   .infoIntro h1 { font-size: 36px; }
   .infoRows > * { padding: 14px 0; }
 }
+@media (max-height: 700px) and (max-width: 760px),
+       (max-height: 480px) and (min-width: 761px) {
+  main:has(> .infoSheet) { padding-block: 8px 60px; }
+  .infoIntro { padding: 12px 14px; gap: 6px; }
+  .infoIntro h1 { font-size: 23px; }
+  .infoIntro a { padding: 8px 12px; }
+  .infoRows { padding: 2px 12px; }
+  .infoRows > * { padding: 9px 0; gap: 8px; }
+  .infoRows h2 { font-size: 16px; margin-bottom: 3px; }
+  .infoSheet p { font-size: 13px; line-height: 1.32; }
+  .infoRows > * > span { width: 28px; height: 28px; border-radius: 9px; }
+  .infoRows > * > span svg { width: 17px; }
+}
