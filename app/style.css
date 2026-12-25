@@ -1082,7 +1082,7 @@ header .button {
   line-height: 1;
 }
 .logo img { width: 1.35em; height: 1.35em; }
-.logo em { color: #008369; font-style: normal; }
+.logo .brandEnd { color: #008369; font-style: normal; }
 .siteFooter {
   background: #093b33;
   color: #c3ded5;
@@ -1090,7 +1090,7 @@ header .button {
   font-size: 14px;
 }
 .siteFooter .logo, .siteFooter h3 { color: white; }
-.siteFooter .logo em, .siteFooter small svg { color: #ffda39; }
+.siteFooter .logo .brandEnd, .siteFooter small svg { color: #ffda39; }
 .footerGrid {
   display: grid;
   grid-template-columns: 1.5fr 1fr .9fr 1.5fr;
