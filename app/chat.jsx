@@ -1,6 +1,23 @@
-import { Sparkles, X, Send, RotateCcw, ArrowUpRight } from "lucide-react";
+import { X, Send, RotateCcw, ArrowUpRight } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import { api, money } from "./api";
+function Buddy() {
+  return (
+    <svg className="buddy" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
+      <path d="M32 18V8" stroke="white" strokeWidth="4" />
+      <circle cx="32" cy="7" r="5" fill="#ffda39" />
+      <rect x="1" y="29" width="62" height="16" rx="7" fill="#ffda39" />
+      <rect x="6" y="14" width="52" height="43" rx="18" fill="#b7f1db" />
+      <rect x="6" y="14" width="52" height="39" rx="18" fill="white" />
+      <rect x="11" y="21" width="42" height="28" rx="13" fill="#073d37" />
+      <g className="buddyEyes" fill="#8affdf">
+        <rect x="20" y="28" width="6" height="10" rx="3" />
+        <rect x="38" y="28" width="6" height="10" rx="3" />
+      </g>
+      <path d="M28 40q4 5 8 0" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" />
+    </svg>
+  );
+}
 const prompts = [
   "Headphones under BDT 5,000",
   "ঢাকায় সাইকেল চাই",
@@ -15,7 +32,7 @@ export default function Chat() {
     launcher = useRef();
   function close() {
     toggle(false);
-    launcher.current?.focus();
+    requestAnimationFrame(() => launcher.current?.focus());
   }
   useEffect(() => {
     const show = () => toggle(true);
@@ -42,6 +59,7 @@ export default function Chat() {
     viewport?.addEventListener("scroll", fit);
     document.addEventListener("pointerdown", outside);
     if (innerWidth > 700) input.current.focus();
+    else panel.querySelector(".botHead button:last-child").focus({preventScroll:true});
     return () => {
       viewport?.removeEventListener("resize", fit);
       viewport?.removeEventListener("scroll", fit);
@@ -100,7 +118,7 @@ export default function Chat() {
           aria-label="Bechedaw Assistant"
         >
           <div className="botHead">
-            <Sparkles color="#ffdc47" />
+            <Buddy />
             <div>
               <b>Bechedaw Assistant</b>
               <span>Shopping help · English / বাংলা</span>
@@ -194,12 +212,15 @@ export default function Chat() {
       )}
       <button
         ref={launcher}
+        hidden={open}
+        aria-haspopup="dialog"
         aria-label="Ask AI"
         className="askButton"
         aria-expanded={open}
         onClick={() => toggle(!open)}
       >
-        <Sparkles size={19} /> Ask AI
+        <Buddy />
+        <span>Ask AI</span>
       </button>
     </div>
   );

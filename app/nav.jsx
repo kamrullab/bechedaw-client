@@ -1,4 +1,3 @@
-import Chat from "./chat";
 import { useEffect } from "react";
 import { ShoppingBag, Menu, Search, Heart } from "lucide-react";
 export function Logo() {
@@ -51,7 +50,6 @@ export default function Nav({ me }) {
         <Logo />
         <nav>{links}</nav>
         <SearchBar />
-        <Chat />
         {me ? (
           <details className="accountMenu">
             <summary
