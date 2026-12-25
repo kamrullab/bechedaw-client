@@ -2,7 +2,7 @@ import { Sparkles, X, Send, RotateCcw, ArrowUpRight } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import { api, money } from "./api";
 const prompts = [
-  "Headphones under ৳5,000",
+  "Headphones under BDT 5,000",
   "ঢাকায় সাইকেল চাই",
   "How do I sell?",
 ];
