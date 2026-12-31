@@ -19,7 +19,9 @@ export function Form({ fields, record = {}, save, options = {} }) {
         <label className="grid gap-1" key={k}>
           {k === "extraImages"
             ? "Extra HTTPS image links (comma separated)"
-            : k}
+            : k
+                .replace(/([A-Z])/g, " $1")
+                .replace(/^./, (c) => c.toUpperCase())}
           {k === "document" ? (
             <>
               <small>
@@ -33,7 +35,7 @@ export function Form({ fields, record = {}, save, options = {} }) {
               />
             </>
           ) : options[k] ? (
-            <select defaultValue={record[k]} name={k}>
+            <select required defaultValue={record[k]} name={k}>
               {options[k].map((o) => (
                 <option key={o}>{o}</option>
               ))}
@@ -49,8 +51,17 @@ export function Form({ fields, record = {}, save, options = {} }) {
                     ? "number"
                     : "text"
               }
+              minLength={k === "extraImages" ? undefined : 2}
+              maxLength={k === "title" ? 120 : k === "location" ? 100 : 2000}
+              pattern={
+                k === "phone"
+                  ? "[+0-9 ]{7,20}"
+                  : k === "image" && !record.image?.startsWith("/")
+                    ? "https://.+"
+                    : undefined
+              }
               min="1"
-              max={k === "rating" ? 5 : undefined}
+              max={k === "rating" ? 5 : k === "price" ? 999999 : undefined}
               name={k}
             />
           )}

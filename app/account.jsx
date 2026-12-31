@@ -13,18 +13,27 @@ export default function Account({ register, sell, run }) {
             "notice",
             register ? "Account created" : "Signed in",
           );
-          location.href = "/dashboard";
+          location.href = location.pathname.startsWith("/dashboard/")
+            ? location.pathname
+            : "/dashboard";
         });
       }}
     >
       <h2>{register ? "Create account" : "Welcome back"}</h2>
       {register && (
         <>
-          <input required name="name" placeholder="Full name" />
+          <input
+            required
+            minLength={2}
+            maxLength={100}
+            name="name"
+            placeholder="Full name"
+          />
           <input
             type="url"
             name="image"
-            placeholder="Profile photo URL"
+            pattern="https://.+"
+            placeholder="HTTPS profile photo URL"
             required
           />
           <select name="role" defaultValue={sell ? "seller" : "user"}>

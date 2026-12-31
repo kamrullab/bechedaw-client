@@ -3,10 +3,12 @@ import { Form, Editor } from "./editor";
 import { api, money } from "./api";
 import Overview from "./overview";
 import OrderActions from "./order-actions";
+import { Record, Moderation } from "./record";
 import Info from "./info";
 import Cards from "./cards";
 export default function Dashboard({ me, path, cats, run }) {
-  let [data, set] = useState(),
+  let [failed, fail] = useState(false),
+    [data, set] = useState(),
     [status, filter] = useState(""),
     [sort, orderBy] = useState("newest"),
     [date, pick] = useState(""),
@@ -17,7 +19,21 @@ export default function Dashboard({ me, path, cats, run }) {
     seller = me.sellerStatus === "approved",
     role = seller ? "seller" : admin ? "admin" : "user";
   useEffect(() => {
-    run(async () => set(await api("dashboard", null, true)));
+    if (
+      (path[2] === "become-seller" && seller) ||
+      (!path[1] && path[0] === "dashboard")
+    ) {
+      location.replace("/dashboard/" + role);
+      return;
+    }
+    run(async () => {
+      try {
+        set(await api("dashboard", null, true));
+      } catch (e) {
+        fail(true);
+        throw e;
+      }
+    });
   }, []);
   function send(url, body) {
     run(async () => {
@@ -28,6 +44,16 @@ export default function Dashboard({ me, path, cats, run }) {
       else location.reload();
     });
   }
+  if (failed)
+    return (
+      <article className="panel">
+        <h3>Dashboard unavailable</h3>
+        <button className="btn" onClick={() => location.reload()}>
+          Retry
+        </button>
+        <a href="/">Return home</a>
+      </article>
+    );
   if (!data) return <div className="skeleton h-60" />;
   let [, area, key = "overview", id] = path;
   if (key === "purchases" && seller) key = "orders";
@@ -52,8 +78,45 @@ export default function Dashboard({ me, path, cats, run }) {
     ...(!seller && !admin ? ["become-seller"] : []),
   ];
   if (!tabs.includes(key)) return <Info page="unauthorized" />;
+  const labels = {
+    overview: "Overview",
+    sellerApplications: "Applications",
+    orders: seller ? "My purchases" : admin ? "Orders" : "My orders",
+    payments: admin ? "Transactions" : "Payments",
+    listings: seller ? "My listings" : "Listings",
+    feedback: "Seller feedback",
+    "become-seller": "Become a seller",
+    sales: "My sales",
+  };
+  const visible = Array.isArray(data[key])
+    ? data[key]
+        .filter(
+          (x) =>
+            (!status || status === (x.status || x.sellerStatus)) &&
+            (!payment || payment === x.paymentStatus) &&
+            (!date || x.createdAt?.startsWith(date)) &&
+            (!id || x._id === id) &&
+            JSON.stringify(x).toLowerCase().includes(q),
+        )
+        .sort((a, b) =>
+          sort === "price"
+            ? a.price - b.price
+            : (sort === "oldest" ? 1 : -1) *
+              (new Date(a.createdAt) - new Date(b.createdAt)),
+        )
+    : [];
+  if (
+    id &&
+    key === "listings" &&
+    seller &&
+    id !== "create" &&
+    !data.listings.some((x) => x._id === id)
+  )
+    return <Info page="missing" />;
+  if (id && key === "orders" && !data.orders.some((x) => x._id === id))
+    return <Info page="missing" />;
   return (
-    <div className="grid md:grid-cols-[210px_1fr] gap-6">
+    <div className="dashboard grid md:grid-cols-[210px_minmax(0,1fr)] gap-6">
       <section>
         {me.image && (
           <img
@@ -69,15 +132,34 @@ export default function Dashboard({ me, path, cats, run }) {
             <a
               className={"btn capitalize " + (k === key ? "btn-success" : "")}
               key={k}
-              href={"/dashboard/" + role + "/" + k}
+              href={
+                "/dashboard/" +
+                role +
+                "/" +
+                (k === "overview"
+                  ? ""
+                  : seller && k === "orders"
+                    ? "purchases"
+                    : admin && k === "payments"
+                      ? "transactions"
+                      : k)
+              }
             >
-              {k === "sellerApplications" ? "Applications" : k}
+              {labels[k] || k}
             </a>
           ))}
         </div>
       </section>
       <section className="min-w-0">
-        <h2 className="capitalize">{key}</h2>
+        <h2 className="capitalize">
+          {id === "create"
+            ? "New listing"
+            : id && key === "listings"
+              ? "Edit listing"
+              : id
+                ? "Order details"
+                : labels[key] || key}
+        </h2>
         {me.sellerStatus === "pending" && (
           <p className="alert">
             Your seller application is awaiting review. You can still shop as a
@@ -142,174 +224,134 @@ export default function Dashboard({ me, path, cats, run }) {
                 }
               />
             )}
-            <input
-              className="my-4"
-              placeholder="Search records"
-              onChange={(e) => search(e.target.value.toLowerCase())}
-            />
-            <div className="flex flex-wrap gap-2 mb-5">
-              <select onChange={(e) => filter(e.target.value)}>
-                <option value="">Any status</option>
-                {[
-                  ...new Set(
-                    data[key]
-                      .map((x) => x.status || x.sellerStatus)
-                      .filter(Boolean),
-                  ),
-                ].map((v) => (
-                  <option key={v}>{v}</option>
-                ))}
-              </select>
-              <select onChange={(e) => orderBy(e.target.value)}>
-                <option>newest</option>
-                <option>oldest</option>
-                <option>price</option>
-              </select>
-              {key === "orders" && (
-                <>
-                  <input type="date" onChange={(e) => pick(e.target.value)} />
-                  <select onChange={(e) => paid(e.target.value)}>
-                    <option value="">Any payment</option>
-                    <option>paid</option>
-                    <option>unpaid</option>
-                    <option>failed</option>
-                    <option>refunded</option>
-                  </select>
-                </>
-              )}
-            </div>
-            {!data[key].length && <p>No records yet.</p>}
-            {data[key]
-              .filter(
-                (x) =>
-                  (!status || status === (x.status || x.sellerStatus)) &&
-                  (!payment || payment === x.paymentStatus) &&
-                  (!date || x.createdAt?.startsWith(date)) &&
-                  (!id || x._id === id) &&
-                  JSON.stringify(x).toLowerCase().includes(q),
-              )
-              .sort((a, b) =>
-                sort === "price"
-                  ? a.price - b.price
-                  : (sort === "oldest" ? 1 : -1) *
-                    (new Date(a.createdAt) - new Date(b.createdAt)),
-              )
-              .map((x) => (
-                <article key={x._id} className="mb-4 break-words">
-                  <h3>{x.title || x.name || x.businessName || x._id}</h3>
-                  {["orders", "sales"].includes(key) && (
-                    <OrderActions
-                      {...{ x, id, run, send }}
-                      admin={admin}
-                      sales={key === "sales"}
-                    />
-                  )}
-                  {admin && ["users", "sellers"].includes(key) && (
-                    <details>
-                      <summary>Listings and order history</summary>
-                      {[...data.listings, ...data.orders]
-                        .filter((v) => [v.buyerId, v.sellerId].includes(x._id))
-                        .map((v) => (
-                          <p key={v._id}>
-                            {v.title} · {v.status} ·{" "}
-                            {money(v.price || v.amount)}
-                          </p>
-                        ))}
-                    </details>
-                  )}
-                  {admin && me._id !== "preview" && key === "categories" && (
-                    <details>
-                      <summary>Edit category</summary>
-                      <Form
-                        fields="description image active"
-                        record={{
-                          ...x,
-                          active: x.active ? "Active" : "Inactive",
-                        }}
-                        options={{ active: ["Active", "Inactive"] }}
-                        save={(b) =>
-                          send("admin", {
-                            ...b,
-                            name: x.name,
-                            id: x._id,
-                            action: "category",
-                          })
-                        }
-                      />
-                    </details>
-                  )}
-                  {key === "sellerApplications" &&
-                    admin &&
-                    me._id !== "preview" &&
-                    x.businessDescription && (
-                      <>
-                        <button
-                          className="btn"
-                          onClick={() =>
-                            run(async () =>
-                              showDocument({
-                                id: x._id,
-                                src: (
-                                  await api("document/" + x._id, null, true)
-                                ).document,
-                              }),
-                            )
-                          }
-                        >
-                          Review document
-                        </button>
-                        {documentView?.id === x._id && (
-                          <img
-                            alt="Verification document"
-                            src={documentView.src}
-                          />
-                        )}
-                      </>
-                    )}
-                  {Object.entries(x)
-                    .filter(
-                      ([k, v]) =>
-                        typeof v !== "object" &&
-                        ![
-                          "image",
-                          "refundProcessing",
-                          "wantsSeller",
-                          "isSample",
-                        ].includes(k),
-                    )
-                    .map(([k, v]) => (
-                      <div key={k}>
-                        <b>{k}</b> {String(v)}
-                      </div>
+            {!id && (
+              <>
+                <input
+                  className="my-4"
+                  placeholder="Search records"
+                  onChange={(e) => search(e.target.value.toLowerCase())}
+                />
+                <div className="flex flex-wrap gap-2 mb-5">
+                  <select onChange={(e) => filter(e.target.value)}>
+                    <option value="">Any status</option>
+                    {[
+                      ...new Set(
+                        data[key]
+                          .map((x) => x.status || x.sellerStatus)
+                          .filter(Boolean),
+                      ),
+                    ].map((v) => (
+                      <option key={v}>{v}</option>
                     ))}
-                  {admin &&
-                    me._id !== "preview" &&
-                    {
-                      sellers: ["ban", "unban", "reject"],
-                      users: ["ban", "unban", "promote"],
-                      sellerApplications: ["approve", "reject"],
-                      listings: [
-                        "approved",
-                        "rejected",
-                        "feature",
-                        "unfeature",
-                        "removed",
-                      ],
-                      categories: ["delete category"],
-                      reviews: ["delete review"],
-                    }[key]?.map((action) => (
+                  </select>
+                  <select onChange={(e) => orderBy(e.target.value)}>
+                    <option>newest</option>
+                    <option>oldest</option>
+                    <option>price</option>
+                  </select>
+                  {key === "orders" && (
+                    <>
+                      <input
+                        type="date"
+                        onChange={(e) => pick(e.target.value)}
+                      />
+                      <select onChange={(e) => paid(e.target.value)}>
+                        <option value="">Any payment</option>
+                        <option>paid</option>
+                        <option>unpaid</option>
+                        <option>failed</option>
+                        <option>refunded</option>
+                      </select>
+                    </>
+                  )}
+                </div>
+              </>
+            )}
+            {!data[key].length && <p>No records yet.</p>}
+            {!visible.length && data[key].length > 0 && (
+              <p>No matching records.</p>
+            )}
+            {visible.map((x) => (
+              <article key={x._id} className="record mb-4 break-words">
+                <Record x={x} section={key} />
+                {["orders", "sales"].includes(key) && (
+                  <OrderActions
+                    {...{ x, id, run, send }}
+                    admin={admin}
+                    sales={key === "sales"}
+                  />
+                )}
+                {admin && ["users", "sellers"].includes(key) && (
+                  <details>
+                    <summary>Listings and order history</summary>
+                    {[...data.listings, ...data.orders]
+                      .filter((v) => [v.buyerId, v.sellerId].includes(x._id))
+                      .map((v) => (
+                        <p key={v._id}>
+                          {v.title} · {v.status} · {money(v.price || v.amount)}
+                        </p>
+                      ))}
+                  </details>
+                )}
+                {admin && me._id !== "preview" && key === "categories" && (
+                  <details>
+                    <summary>Edit category</summary>
+                    <Form
+                      fields="name description image active"
+                      record={{
+                        ...x,
+                        active: x.active ? "Active" : "Inactive",
+                      }}
+                      options={{ active: ["Active", "Inactive"] }}
+                      save={(b) =>
+                        send("admin", {
+                          ...b,
+
+                          id: x._id,
+                          action: "category",
+                        })
+                      }
+                    />
+                  </details>
+                )}
+                {key === "sellerApplications" &&
+                  admin &&
+                  me._id !== "preview" &&
+                  x.businessDescription && (
+                    <>
                       <button
                         className="btn"
-                        key={action}
                         onClick={() =>
-                          confirm(action + "?") &&
-                          send("admin", { action, id: x._id })
+                          run(async () =>
+                            showDocument({
+                              id: x._id,
+                              src: (await api("document/" + x._id, null, true))
+                                .document,
+                            }),
+                          )
                         }
                       >
-                        {action}
+                        Review document
                       </button>
-                    ))}
-                  {seller && key === "listings" && (
+                      {documentView?.id === x._id && (
+                        <img
+                          alt="Verification document"
+                          src={documentView.src}
+                        />
+                      )}
+                    </>
+                  )}
+                {admin && me._id !== "preview" && (
+                  <Moderation section={key} x={x} send={send} />
+                )}
+                {key === "orders" && admin && !id && (
+                  <a className="btn" href={"/dashboard/admin/orders/" + x._id}>
+                    Order details
+                  </a>
+                )}
+                {seller &&
+                  key === "listings" &&
+                  ["approved", "pending", "rejected"].includes(x.status) && (
                     <>
                       <a
                         className="btn"
@@ -328,53 +370,53 @@ export default function Dashboard({ me, path, cats, run }) {
                       </button>
                     </>
                   )}
-                  {key === "sales" &&
-                    !x.refundRequested &&
-                    x.status === "confirmed" && (
+                {key === "sales" &&
+                  !x.refundRequested &&
+                  x.status === "confirmed" && (
+                    <button
+                      className="btn"
+                      onClick={() =>
+                        send("order", { action: "ship", id: x._id })
+                      }
+                    >
+                      Mark shipped
+                    </button>
+                  )}
+                {key === "orders" && !admin && (
+                  <>
+                    <a
+                      className="btn"
+                      href={"/dashboard/" + role + "/orders/" + x._id}
+                    >
+                      Order details
+                    </a>
+                    {x.status === "shipped" && (
                       <button
                         className="btn"
                         onClick={() =>
-                          send("order", { action: "ship", id: x._id })
+                          send("order", { action: "deliver", id: x._id })
                         }
                       >
-                        Mark shipped
+                        Mark delivered
                       </button>
                     )}
-                  {key === "orders" && !admin && (
-                    <>
-                      <a
-                        className="btn"
-                        href={"/dashboard/" + role + "/orders/" + x._id}
-                      >
-                        Order details
-                      </a>
-                      {x.status === "shipped" && (
-                        <button
-                          className="btn"
-                          onClick={() =>
-                            send("order", { action: "deliver", id: x._id })
+                    {x.status === "delivered" &&
+                      !data.reviews.some((r) => r._id === x._id) && (
+                        <Form
+                          fields="rating comment"
+                          save={(b) =>
+                            send("order", {
+                              ...b,
+                              id: x._id,
+                              action: "review",
+                            })
                           }
-                        >
-                          Mark delivered
-                        </button>
+                        />
                       )}
-                      {x.status === "delivered" &&
-                        !data.reviews.some((r) => r._id === x._id) && (
-                          <Form
-                            fields="rating comment"
-                            save={(b) =>
-                              send("order", {
-                                ...b,
-                                id: x._id,
-                                action: "review",
-                              })
-                            }
-                          />
-                        )}
-                    </>
-                  )}
-                </article>
-              ))}
+                  </>
+                )}
+              </article>
+            ))}
           </>
         )}
       </section>

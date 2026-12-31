@@ -74,6 +74,27 @@ export default function OrderActions({ x, admin, sales, send, run, id }) {
         </button>
       )}
       {x.refundRequested && <p>Refund requested · Shipping paused</p>}
+      {["paid", "refunded"].includes(x.paymentStatus) && (
+        <button
+          className="btn"
+          onClick={() =>
+            run(async () => {
+              const { token } = await api("auth/token");
+              const result = await fetch("/api/receipt/" + x._id, {
+                headers: { Authorization: "Bearer " + token },
+              });
+              if (!result.ok) throw Error("Unable to download receipt");
+              const link = document.createElement("a");
+              link.href = URL.createObjectURL(await result.blob());
+              link.download = "Bechedaw-" + x._id + ".pdf";
+              link.click();
+              setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+            })
+          }
+        >
+          Download PDF receipt
+        </button>
+      )}
       {id && x.paymentStatus === "paid" && (
         <button className="btn" onClick={() => window.print()}>
           Print / Save PDF
