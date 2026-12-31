@@ -1,6 +1,6 @@
 import { money } from "./api";
 function Trend({ label, rows }) {
-  if (!rows) return null;
+  if (!Array.isArray(rows)) return null;
   return (
     <article>
       <h3>{label}</h3>
@@ -56,7 +56,10 @@ export default function Overview({ data, me, seller }) {
         />
         <Trend label="Monthly orders" rows={stats.orderTrend} />
         <Trend label="Listing status" rows={data.inventory} />
-        <Trend label="Top categories" rows={stats.categories} />
+        <Trend label="Top categories" rows={data.analytics?.categories || data.categories?.map(({name}) => ({
+          _id: name,
+          count: data.listings.filter(item => item.category === name).length,
+        }))} />
         <Trend label="Monthly listings" rows={stats.listingTrend} />
         <Trend label="Applications" rows={stats.applications} />
         <Trend label="Seller approvals" rows={stats.approvals} />

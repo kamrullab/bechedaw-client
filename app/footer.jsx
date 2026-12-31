@@ -38,7 +38,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="footerBase">
-          <span>© {new Date().getFullYear()} Bechedaw</span>
+          <span>© {new Date().toLocaleString("en-US", {year:"numeric", timeZone:"Asia/Dhaka"})} Bechedaw</span>
           <a href="https://github.com/kamrullab">GitHub · @kamrullab</a>
           <a href="https://x.com/" aria-label="X">𝕏</a>
         </div>
