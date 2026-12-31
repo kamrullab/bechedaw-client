@@ -1,4 +1,4 @@
-![Bechedaw.com client](./docs/banner.svg)
+![Bechedaw client](./docs/banner.svg)
 
 <div align="center">
 
@@ -8,22 +8,64 @@
 
 </div>
 
-# Bechedaw.com Marketplace
+# Bechedaw Marketplace
 
 Bechedaw connects people buying and selling pre-owned goods across Bangladesh. Search by neighborhood, compare prices in taka and check a seller’s reviews before ordering.
 
-## 🛍️ Explore the marketplace
+> [!IMPORTANT]
+> **This is a demo site.** The catalog starts with 32 sample products in six categories. Checkout uses Stripe test mode. No real payments or deliveries take place. Use fictional details and test cards only.
 
-| Start here | What you can do |
+[Demo login](#-demo-login) · [Try the assistant](https://bechedaw-kamrullab.vercel.app/browse) · [Marketplace terms](https://bechedaw-kamrullab.vercel.app/terms)
+
+## 🛍️ A tour of the storefront
+
+[![Bechedaw homepage with the yellow headphones banner and category shortcuts](docs/home.jpg)](https://bechedaw-kamrullab.vercel.app/)
+
+| [Find a listing](https://bechedaw-kamrullab.vercel.app/browse) | [Inspect a product](https://bechedaw-kamrullab.vercel.app/listing/demo-1) |
 | --- | --- |
-| [Browse listings](https://bechedaw-kamrullab.vercel.app/browse) | Filter by price, condition, category or location. Sort by price, date or views. |
-| [Buyer dashboard](https://bechedaw-kamrullab.vercel.app/dashboard/user) | Save products, follow orders, download PDF receipts and review delivered purchases. |
-| [Seller dashboard](https://bechedaw-kamrullab.vercel.app/dashboard/seller) | Submit listings for approval, manage inventory and track shipments and revenue. |
-| [Admin dashboard](https://bechedaw-kamrullab.vercel.app/dashboard/admin) | Review applications, moderate listings, manage categories and handle refunds. |
+| ![Expanded category, price, condition and location filters](docs/browse.jpg) | ![Product gallery, BDT price and verified seller panel](docs/detail.jpg) |
+| Search by area, set a budget and sort by price, popularity or date. | Compare condition and location, view photos and copy the listing link. |
 
-## 💬 Try Bechedaw Assistant
+## 💬 Shopping help in English and বাংলা
 
-Open the chat button and try **“ঢাকায় ৪০০০ টাকার মধ্যে হেডফোন চাই”** or **“How do I become a seller?”** Gemini selects matches from the approved catalog. Product cards link straight to the listings.
+![Assistant showing matching headphone listings with prices](docs/chat.jpg)
+
+Open the floating robot and try **হ্যালো**, **Headphones under BDT 5,000** or **How do I sell?** Follow a product suggestion straight to its details. Gemini ranks matches from the approved catalog. Keyword mode keeps search available when AI is offline.
+
+## ✨ More to explore
+
+- **Discovery** · [Categories](https://bechedaw-kamrullab.vercel.app/categories) shows the latest eight listings. Product cards include wishlist controls and prices in taka.
+- **Account access** · Responsive registration, password visibility controls and role-specific dashboards.
+- **Orders** · Stripe test checkout, delivery tracking, PDF receipts and reviews after delivery.
+- **Administration** · Seller approval, listing moderation, categories, refunds and analytics.
+- **Search visibility** · Server-rendered listings, product metadata, social previews and a [dynamic sitemap](https://bechedaw-kamrullab.vercel.app/sitemap.xml).
+
+<details>
+<summary>Preview the admin dashboard</summary>
+
+![Admin overview showing orders, inventory and marketplace activity](docs/admin.jpg)
+
+</details>
+
+## 🔑 Demo login
+
+[Sign in](https://bechedaw-kamrullab.vercel.app/login) · [Admin overview](https://bechedaw-kamrullab.vercel.app/dashboard/admin) · [Local sign-in](http://localhost:3000/login)
+
+| Role | Demo email | What to try |
+| --- | --- | --- |
+| Admin | `admin@bechedaw.example` | Inspect inventory, seller applications, orders and transaction totals. |
+| Seller | `seller@bechedaw.example` | Add a listing, track sales and update shipping. |
+| Buyer | `user@bechedaw.example` | Save a listing, follow an order and review a delivered purchase. |
+
+**Hosted admin password** is shared privately with authorized reviewers. Public browsing and chat work without a login.
+
+**Local admin password** is generated on first startup. Run `npm run local` in the server repository, then use this command in a second terminal in that same directory. Sign in on localhost with the admin email above and the printed password.
+
+```sh
+node -e "const accounts = JSON.parse(require('fs').readFileSync('.env.local-accounts','utf8')); console.log(accounts.find(a => a.role === 'admin').password)"
+```
+
+Keep the accounts file private. Local credentials belong to your local database.
 
 ## 🛠️ Run the storefront
 
@@ -36,18 +78,4 @@ npm run dev
 
 Open [localhost:3000](http://localhost:3000). Next.js forwards local API requests to port 4000. Set `API_URL` in `.env.local` to change the backend. Use `npm run build` to check the production build and `vercel --prod` to deploy.
 
-The interface uses Next.js App Router, React, Tailwind CSS, DaisyUI, Motion and Lucide. Sample photos come from Unsplash.
-
-## 🧪 Evaluation accounts
-
-| Role | Email |
-| --- | --- |
-| 🟢 Buyer | `user@bechedaw.example` |
-| 🔵 Seller | `seller@bechedaw.example` |
-| 🟣 Admin | `admin@bechedaw.example` |
-
-[Sign in](https://bechedaw-kamrullab.vercel.app/login) with the password provided privately. The server generates credentials in `.env.local-accounts` for local development and `.env.accounts` for Atlas.
-
-> [!IMPORTANT]
-> Checkout runs in Stripe’s sandbox. Use test cards and sample documents only.
-
+The interface uses Next.js App Router, React, Tailwind CSS, DaisyUI, Motion and Lucide. Sample images include Unsplash photos, DummyJSON product images and Project Gutenberg covers. See [catalog sources](public/catalog/sources.txt).
