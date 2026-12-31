@@ -1,3 +1,4 @@
+import { api } from "./api";
 import { useEffect } from "react";
 import { Menu, Search, House, LayoutGrid, Tags, Info, Mail, FileText, LogIn, X } from "lucide-react";
 export function Logo() {
@@ -109,11 +110,7 @@ export default function Nav({ me }) {
               )}
               <button
                 onClick={async () => {
-                  await fetch("/api/auth/sign-out", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: "{}",
-                  });
+                  await api("auth/sign-out", {});
                   location.href = "/";
                 }}
               >
