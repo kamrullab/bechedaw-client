@@ -373,3 +373,49 @@ button {
     padding: 30px 15px;
   }
 }
+
+@media print {
+  header,
+  footer,
+  .chatBox,
+  main > div.grid > section:first-child,
+  progress,
+  button,
+  .btn,
+  input,
+  select,
+  form,
+  .alert,
+  details {
+    display: none !important;
+  }
+  main > div.grid {
+    display: block;
+  }
+  article {
+    break-inside: avoid;
+  }
+  article:before {
+    content: "Bechedaw.com  /  Payment receipt";
+    font-size: 24px;
+    font-weight: bold;
+  }
+}
+meter {
+  accent-color: #006953;
+  max-width: 45%;
+}
+@media (max-width: 600px) {
+  header summary {
+    max-width: 115px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .chatBox {
+    right: 10px;
+  }
+  .cards article {
+    overflow-wrap: anywhere;
+  }
+}

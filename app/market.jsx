@@ -16,6 +16,7 @@ export default function Market({ path }) {
   let [page = "", id] = path,
     [me, user] = useState(null),
     [data, set] = useState(),
+    [reviews, testimonials] = useState([]),
     [cats, list] = useState([]),
     [query, search] = useState(""),
     [error, warn] = useState(""),
@@ -33,16 +34,26 @@ export default function Market({ path }) {
   }
   useEffect(() => {
     run(async () => {
+      let notice = sessionStorage.getItem("notice");
+      if (notice) {
+        sessionStorage.removeItem("notice");
+        warn(notice);
+        setTimeout(() => warn(""), 3000);
+      }
       let q = location.search;
       search(q);
       await Promise.all([
         api("categories").then(list),
+        !page &&
+          api("testimonials")
+            .then(testimonials)
+            .catch(() => {}),
         api("auth/get-session")
           .then((s) => s?.user && api("me", null, true).then(user))
           .catch(() => {}),
         !page || page === "browse"
           ? api("listings" + (page ? q : "?featured=true")).then(set)
-          : page === "listing"
+          : ["listing", "checkout"].includes(page)
             ? api("listings/" + id).then(set)
             : null,
       ]);
@@ -56,7 +67,14 @@ export default function Market({ path }) {
       <main className="wrap">
         {busy && <progress className="progress progress-success" />}
         {error && (
-          <div role="alert" className="alert alert-error my-4">
+          <div
+            role="alert"
+            className={
+              ["Signed in", "Changes saved", "Account created"].includes(error)
+                ? "toast alert alert-success"
+                : "alert alert-error my-4"
+            }
+          >
             {error}
             <button onClick={() => warn("")}>×</button>
           </div>
@@ -71,6 +89,18 @@ export default function Market({ path }) {
             </div>
             {cards}
             <Steps />
+            {reviews.length > 0 && (
+              <>
+                <h2>Community reviews</h2>
+                <div className="cards">
+                  {reviews.map((r) => (
+                    <article key={r._id}>
+                      {r.rating} ★<p>{r.comment}</p>
+                    </article>
+                  ))}
+                </div>
+              </>
+            )}
           </>
         ) : page === "categories" ? (
           categories
@@ -80,8 +110,16 @@ export default function Market({ path }) {
             <Filters {...{ cats, query, count: data?.count }} />
             {cards}
           </>
-        ) : page === "listing" ? (
-          <Detail item={data} {...{ me, run }} />
+        ) : ["listing", "checkout"].includes(page) ? (
+          error && !data ? (
+            <Info page="missing" />
+          ) : (
+            <Detail
+              checkout={page === "checkout"}
+              item={data}
+              {...{ me, run }}
+            />
+          )
         ) : me && ["dashboard", "sell"].includes(page) ? (
           <Dashboard
             {...{ me, cats, run }}
@@ -94,11 +132,15 @@ export default function Market({ path }) {
             }
           />
         ) : ["login", "register", "sell", "dashboard"].includes(page) ? (
-          <Account
-            register={["sell", "register"].includes(page)}
-            sell={page === "sell"}
-            run={run}
-          />
+          busy ? (
+            <div className="skeleton h-64" />
+          ) : (
+            <Account
+              register={["sell", "register"].includes(page)}
+              sell={page === "sell"}
+              run={run}
+            />
+          )
         ) : (
           <Info page={page} />
         )}
