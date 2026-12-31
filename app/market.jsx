@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import Dashboard from "./dashboard";
+import Chat from "./chat";
 import Nav from "./nav";
 import Footer from "./footer";
 import { Hero, Steps } from "./home";
@@ -151,7 +152,7 @@ export default function Market({ path, initial, categories, initialQuery }) {
         )}
       </main>
       <Footer />
+      <Chat />
     </>
   );
 }
-

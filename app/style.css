@@ -605,9 +605,7 @@ header .search {
   border-radius: 30px;
   box-shadow: 0 6px 22px #103d3433;
 }
-.askButton svg {
-  color: #ffda39;
-}
+
 .assistant {
   width: min(390px, calc(100vw - 26px));
   height: min(570px, calc(100dvh - 42px));
@@ -799,20 +797,11 @@ header .mobile input {
   flex: 1;
   width: auto;
 }
-header .chatBox {
-  position: static;
-  flex: none;
-}
-header .askButton {
-  padding: 11px 15px;
-  white-space: nowrap;
-  box-shadow: none;
-}
-header .assistant {
+.chatBox .assistant {
   position: fixed;
-  right: 3vw;
-  top: calc(var(--top, 0px) + 78px);
-  height: min(580px, calc(var(--vh, 100dvh) - 94px));
+  right: 20px;
+  top: calc(var(--top, 0px) + max(12px, var(--vh, 100dvh) - 598px));
+  height: min(580px, calc(var(--vh, 100dvh) - 30px));
   font-weight: 400;
   text-align: left;
 }
@@ -888,10 +877,7 @@ main .grid > * {
   header .mobile {
     display: block;
   }
-  header .chatBox {
-    margin-left: auto;
-  }
-  header .row > .search {
+header .row > .search {
     display: flex;
     margin-left: auto;
   }
@@ -934,12 +920,7 @@ main .grid > * {
     height: 66px;
     gap: 7px;
   }
-  header .askButton {
-    padding: 10px;
-    font-size: 13px;
-    gap: 5px;
-  }
-  header .button {
+header .button {
     font-size: 13px;
     padding: 10px 9px;
   }
@@ -953,7 +934,7 @@ main .grid > * {
   header .mobile summary {
     width: 32px;
   }
-  header .assistant {
+  .chatBox .assistant {
     top: calc(var(--top, 0px) + 8px);
     right: 8px;
     width: calc(100vw - 16px);
@@ -1011,12 +992,7 @@ main .grid > * {
   header .logo span {
     display: none;
   }
-  header .askButton svg {
-    display: none;
-  }
-  header .askButton {
-    padding-inline: 9px;
-  }
+
   .heroBox .button {
     padding: 10px 8px;
     font-size: 12px;
@@ -1039,14 +1015,13 @@ main .grid > * {
   header .wrap.row {
     gap: 4px;
   }
-  header .row .button,
-  header .row .askButton {
+  header .row .button {
     padding-inline: 6px;
     font-size: 13px;
   }
 }
 @media (max-height: 520px) {
-  header .assistant {
+  .chatBox .assistant {
     top: calc(var(--top, 0px) + 4px);
     height: calc(var(--vh, 100dvh) - 8px);
   }
@@ -1059,3 +1034,50 @@ main .grid > * {
   }
 }
 
+
+
+.chatBox .askButton {
+  padding: 6px 19px 6px 9px;
+  gap: 7px;
+  font-weight: 700;
+  background: linear-gradient(140deg, #00856c, #004939);
+  border: 2px solid white;
+  box-shadow: 0 6px 22px #00392f38;
+}
+.chatBox .askButton:focus-visible {
+  outline: 3px solid #ffda39;
+}
+.botHead .buddy {
+  width: 35px;
+  flex: none;
+}
+@media (max-width: 900px) {
+  header .logo { margin-right: auto; }
+  .chatBox .askButton { padding: 6px; }
+  .askButton span { display: none; }
+  .askButton .buddy { width: 38px; height: 38px; }
+}
+@keyframes buddyFloat {
+  50% { transform: translateY(-3px) rotate(6deg); }
+}
+@keyframes buddyBlink {
+  0%, 44%, 50%, 100% { transform: scaleY(1); }
+  47% { transform: scaleY(.08); }
+}
+@keyframes chatEnter {
+  from { opacity: 0; transform: translateY(12px) scale(.97); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .askButton .buddy { animation: buddyFloat 3.2s ease-in-out infinite; }
+  .buddyEyes {
+    transform-origin: center;
+    transform-box: fill-box;
+    animation: buddyBlink 4s infinite;
+  }
+  .askButton { transition: transform .2s; }
+  .askButton:hover { transform: translateY(-3px); }
+  .assistant {
+    transform-origin: right bottom;
+    animation: chatEnter .22s ease-out;
+  }
+}
