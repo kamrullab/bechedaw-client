@@ -8,7 +8,7 @@ import Categories from "./categories";
 import Cards from "./cards";
 import Detail from "./detail";
 import Filters from "./filters";
-import Chat from "./chat";
+
 import Account from "./account";
 import Info from "./info";
 import { api } from "./api";
@@ -151,7 +151,6 @@ export default function Market({ path }) {
         )}
       </main>
       <Footer />
-      <Chat />
     </>
   );
 }

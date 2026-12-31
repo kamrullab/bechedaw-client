@@ -766,3 +766,285 @@ header .search {
     scroll-behavior: auto !important;
   }
 }
+header .row {
+  gap: 14px;
+}
+header summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+}
+header summary::-webkit-details-marker {
+  display: none;
+}
+header .accountMenu summary span {
+  max-width: 115px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+header aside {
+  margin-top: 7px;
+  border-radius: 16px;
+  max-height: calc(100dvh - 90px);
+  overflow: auto;
+  max-width: calc(100vw - 30px);
+}
+header .mobile aside {
+  width: min(320px, 92vw);
+}
+header .mobile input {
+  flex: 1;
+  width: auto;
+}
+header .chatBox {
+  position: static;
+  flex: none;
+}
+header .askButton {
+  padding: 11px 15px;
+  white-space: nowrap;
+  box-shadow: none;
+}
+header .assistant {
+  position: fixed;
+  right: 3vw;
+  top: calc(var(--top, 0px) + 78px);
+  height: min(580px, calc(var(--vh, 100dvh) - 94px));
+  font-weight: 400;
+  text-align: left;
+}
+.botHead button,
+.assistant form button {
+  min-width: 36px;
+  min-height: 40px;
+  display: grid;
+  place-items: center;
+}
+.assistant form input {
+  width: 0;
+  font-size: 16px;
+}
+.assistant .botItem img,
+.botItem svg {
+  flex: none;
+}
+footer .grid > * {
+  min-width: 0;
+}
+footer form input {
+  width: 0;
+  flex: 1;
+}
+footer form button {
+  padding-inline: 4px;
+}
+main img,
+main textarea,
+main input,
+main select {
+  max-width: 100%;
+}
+main .grid > * {
+  min-width: 0;
+}
+.dashboard .cards {
+  grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
+}
+.dashboard .recordFacts {
+  grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
+}
+.dashboard .recordFacts > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.dashboard .btn {
+  white-space: normal;
+  height: auto;
+  padding-block: 8px;
+}
+.dashboard .panel label {
+  min-width: 0;
+}
+.dashboard h3,
+.info h3,
+.cats a {
+  overflow-wrap: anywhere;
+}
+.goods .info h3 {
+  display: -webkit-box;
+  white-space: normal;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  line-height: 1.2;
+  min-height: 2.4em;
+}
+@media (max-width: 1320px) {
+  header nav {
+    display: none;
+  }
+  header .mobile {
+    display: block;
+  }
+  header .chatBox {
+    margin-left: auto;
+  }
+  header .row > .search {
+    display: flex;
+    margin-left: auto;
+  }
+}
+@media (min-width: 701px) and (max-width: 1100px) {
+  .heroBox {
+    background-size: 100%, 62%;
+    background-position:
+      center,
+      105% center;
+  }
+  .heroBox p {
+    width: 52%;
+  }
+  .heroBox .tag {
+    bottom: 4%;
+    padding: 8px 12px;
+  }
+  .heroBox .button {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 900px) {
+  header .row > .search {
+    display: none;
+  }
+  header .accountMenu summary span {
+    display: none;
+  }
+  header .accountMenu summary {
+    min-width: 40px;
+  }
+  header .row {
+    gap: 10px;
+  }
+}
+@media (max-width: 700px) {
+  header .row {
+    height: 66px;
+    gap: 7px;
+  }
+  header .askButton {
+    padding: 10px;
+    font-size: 13px;
+    gap: 5px;
+  }
+  header .button {
+    font-size: 13px;
+    padding: 10px 9px;
+  }
+  header .logo {
+    font-size: 18px;
+  }
+  header .logo svg {
+    width: 23px;
+    margin-right: 3px;
+  }
+  header .mobile summary {
+    width: 32px;
+  }
+  header .assistant {
+    top: calc(var(--top, 0px) + 8px);
+    right: 8px;
+    width: calc(100vw - 16px);
+    height: calc(var(--vh, 100dvh) - 16px);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .botHead {
+    padding: 12px;
+    gap: 6px;
+  }
+  .botFeed {
+    padding: 14px 10px;
+  }
+  .reply {
+    padding: 12px;
+  }
+  .botItem {
+    gap: 7px;
+  }
+  .botItem img {
+    width: 48px;
+    height: 52px;
+  }
+  .dashboard .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .dashboard .cards article {
+    padding: 14px;
+  }
+  .dashboard > section:first-child > div {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .dashboard > section:first-child .btn {
+    font-size: 13px;
+    padding-inline: 10px;
+  }
+  .filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .panel {
+    padding: 16px;
+  }
+  .goods .info small {
+    min-height: 2.8em;
+    margin-bottom: 4px;
+  }
+  .goods .info small:first-child {
+    min-height: 0;
+  }
+}
+@media (max-width: 390px) {
+  header .logo span {
+    display: none;
+  }
+  header .askButton svg {
+    display: none;
+  }
+  header .askButton {
+    padding-inline: 9px;
+  }
+  .heroBox .button {
+    padding: 10px 8px;
+    font-size: 12px;
+  }
+  .heroBox .flex {
+    gap: 6px;
+  }
+  .heroBox h1 {
+    font-size: clamp(35px, 11vw, 43px);
+  }
+  .heroBox b {
+    letter-spacing: 0.5px;
+  }
+  .cats a {
+    gap: 5px;
+    font-size: 13px;
+  }
+}
+@media (max-height: 520px) {
+  header .assistant {
+    top: calc(var(--top, 0px) + 4px);
+    height: calc(var(--vh, 100dvh) - 8px);
+  }
+  .botHead,
+  .assistant form {
+    padding: 6px 12px;
+  }
+  .botHead span {
+    display: none;
+  }
+}
