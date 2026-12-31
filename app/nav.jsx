@@ -4,7 +4,7 @@ export function Logo() {
   return (
     <a href="/" className="logo">
       <img src="/favicon.svg" width="34" height="34" alt="" />
-      <span>Beche<em>daw</em></span>
+      <span>Beche<span className="brandEnd">daw</span></span>
     </a>
   );
 }
