@@ -12,13 +12,13 @@ import Filters from "./filters";
 import Account from "./account";
 import Info from "./info";
 import { api } from "./api";
-export default function Market({ path }) {
+export default function Market({ path, initial, categories, initialQuery }) {
   let [page = "", id] = path,
     [me, user] = useState(null),
-    [data, set] = useState(),
+    [data, set] = useState(initial),
     [reviews, testimonials] = useState([]),
-    [cats, list] = useState([]),
-    [query, search] = useState(""),
+    [cats, list] = useState(categories || []),
+    [query, search] = useState(initialQuery),
     [error, warn] = useState(""),
     [busy, wait] = useState(true);
   async function run(fn) {
@@ -43,7 +43,7 @@ export default function Market({ path }) {
       let q = location.search;
       search(q);
       await Promise.all([
-        api("categories").then(list),
+        !categories && api("categories").then(list),
         !page &&
           api("testimonials")
             .then(testimonials)
@@ -53,7 +53,7 @@ export default function Market({ path }) {
           .catch((err) => {
             if (page === "dashboard") throw err;
           }),
-        !page || page === "browse"
+        initial ? null : !page || page === "browse"
           ? api("listings" + (page ? q : "?featured=true")).then(set)
           : ["listing", "checkout"].includes(page)
             ? api("listings/" + id).then(set)
@@ -62,7 +62,7 @@ export default function Market({ path }) {
     });
   }, []);
   let cards = <Cards {...{ data, me, run }} />,
-    categories = <Categories cats={cats} />;
+    categoryLinks = <Categories cats={cats} standalone={page === "categories"} />;
   return (
     <>
       <Nav me={me} />
@@ -87,7 +87,7 @@ export default function Market({ path }) {
         {!page ? (
           <>
             <Hero />
-            {categories}
+            {categoryLinks}
             <div className="row">
               <h2>Featured listings</h2>
               <a href="/browse">View all ↗</a>
@@ -108,10 +108,10 @@ export default function Market({ path }) {
             )}
           </>
         ) : page === "categories" ? (
-          categories
+          categoryLinks
         ) : page === "browse" ? (
           <>
-            <h2>Browse listings</h2>
+            <h1 className="pageTitle">Browse listings</h1>
             <Filters {...{ cats, query, count: data?.count }} />
             {cards}
           </>
@@ -154,3 +154,4 @@ export default function Market({ path }) {
     </>
   );
 }
+

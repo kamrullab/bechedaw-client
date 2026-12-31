@@ -19,7 +19,7 @@ export default function Info({ page }) {
   ];
   return (
     <section className="panel">
-      <h2>{title}</h2>
+      <h1 className="pageTitle">{title}</h1>
       <p>{description}</p>
       {page === "contact" && (
         <a href="https://github.com/kamrullab">@kamrullab ↗</a>
@@ -28,3 +28,4 @@ export default function Info({ page }) {
     </section>
   );
 }
+

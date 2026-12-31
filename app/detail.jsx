@@ -27,10 +27,10 @@ export default function Detail({ item: x, me, run, checkout }) {
       </div>
       <div>
         {x.category} · {x.condition}
-        <h2>
+        <h1 className="pageTitle">
           {checkout ? "Confirm order · " : ""}
           {x.title}
-        </h2>
+        </h1>
         <strong>{money(x.price)}</strong>
         <p>{x.description}</p>
         {x.location} · {x.views} views
@@ -93,3 +93,4 @@ export default function Detail({ item: x, me, run, checkout }) {
     </section>
   );
 }
+
