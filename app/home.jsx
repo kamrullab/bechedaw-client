@@ -1,7 +1,7 @@
 import {
   ArrowUpRight,
   Plus,
-  ShieldCheck,
+  Sparkles,
   UserPlus,
   Search,
   CreditCard,
@@ -31,9 +31,12 @@ export function Hero() {
           </a>
         </div>
       </div>
-      <a href="/browse?q=headphones" className="tag">
-        <ShieldCheck size={18} /> Explore audio gear ↗
-      </a>
+      <button
+        onClick={() => window.dispatchEvent(new Event("ask-bechedaw"))}
+        className="tag"
+      >
+        <Sparkles size={18} /> Find it with AI ↗
+      </button>
     </motion.section>
   );
 }

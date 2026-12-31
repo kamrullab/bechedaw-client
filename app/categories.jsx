@@ -12,8 +12,16 @@ export default function Categories({ cats }) {
     <>
       <h2>Popular categories</h2>
       <div className="cats">
-        {cats.map(({ name }, i) => {
-          const Icon = [Laptop, Sofa, Shirt, Bike, Book, Microwave][i] || Boxes;
+        {cats.map(({ name }) => {
+          const Icon =
+            {
+              Electronics: Laptop,
+              Furniture: Sofa,
+              Fashion: Shirt,
+              Vehicles: Bike,
+              Books: Book,
+              Appliances: Microwave,
+            }[name] || Boxes;
           return (
             <a key={name} href={"/browse?category=" + encodeURIComponent(name)}>
               <Icon />

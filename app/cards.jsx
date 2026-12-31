@@ -5,11 +5,11 @@ export default function Cards({ data, me, run }) {
   return (
     <>
       {data.preview && <small>Preview catalog · Sample products only</small>}
-      <div className="cards">
+      <div className="cards goods">
         {data.items.map((x) => (
           <article className="product" key={x._id}>
             <a href={"/listing/" + x._id}>
-              <img src={x.images[0]} alt={x.title} />
+              <img loading="lazy" src={x.images[0]} alt={x.title} />
               <em>{x.condition}</em>
               <div className="info">
                 <small>{x.category}</small>
