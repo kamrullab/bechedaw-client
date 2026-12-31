@@ -6,9 +6,13 @@ export default function Account({ register, sell, run }) {
       onSubmit={(e) => {
         let { role, ...body } = values(e);
         run(async () => {
+          if (register) body.wantsSeller = role === "seller";
           await api("auth/sign-" + (register ? "up" : "in") + "/email", body);
-          if (role === "seller")
-            await api("apply", { registration: true }, true);
+
+          sessionStorage.setItem(
+            "notice",
+            register ? "Account created" : "Signed in",
+          );
           location.href = "/dashboard";
         });
       }}
