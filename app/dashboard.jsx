@@ -75,7 +75,7 @@ export default function Dashboard({ me, path, cats, run }) {
       (k) => !["months", "inventory", "analytics"].includes(k),
     ),
     ...(me._id === "preview" ? [] : ["profile"]),
-    ...(!seller && !admin ? ["become-seller"] : []),
+    ...(!seller && !admin && me._id !== "preview" ? ["become-seller"] : []),
   ];
   if (!tabs.includes(key)) return <Info page="unauthorized" />;
   const labels = {
@@ -203,14 +203,14 @@ export default function Dashboard({ me, path, cats, run }) {
           )
         ) : key === "wishlist" ? (
           <Cards data={{ items: data.wishlist }} {...{ me, run }} />
-        ) : key === "listings" && id && seller ? (
+        ) : key === "listings" && id && seller && me._id !== "preview" ? (
           <Editor
             item={data.listings.find((x) => x._id === id)}
             {...{ cats, send }}
           />
         ) : (
           <>
-            {key === "listings" && seller && (
+            {key === "listings" && seller && me._id !== "preview" && (
               <a href="/dashboard/seller/listings/create" className="button">
                 Create listing
               </a>
@@ -274,7 +274,7 @@ export default function Dashboard({ me, path, cats, run }) {
             {visible.map((x) => (
               <article key={x._id} className="record mb-4 break-words">
                 <Record x={x} section={key} />
-                {["orders", "sales"].includes(key) && (
+                {me._id !== "preview" && ["orders", "sales"].includes(key) && (
                   <OrderActions
                     {...{ x, id, run, send }}
                     admin={admin}
@@ -349,7 +349,7 @@ export default function Dashboard({ me, path, cats, run }) {
                     Order details
                   </a>
                 )}
-                {seller &&
+                {seller && me._id !== "preview" &&
                   key === "listings" &&
                   ["approved", "pending", "rejected"].includes(x.status) && (
                     <>

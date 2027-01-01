@@ -66,6 +66,8 @@ export default function Detail({ item: x, me, run, checkout }) {
           <a className="button mt-5" href="/login">
             Sign in to buy
           </a>
+        ) : me._id === "preview" ? (
+          <p>Read-only demo · Checkout is disabled.</p>
         ) : me.role === "admin" || x.sellerId === me._id ? (
           <p>Buying is available to other customers.</p>
         ) : !checkout ? (

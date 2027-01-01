@@ -1,6 +1,6 @@
 export async function api(path, body, secure = false) {
   const login = path === "auth/sign-in/email";
-  const demo = login ? body.email.trim().toLowerCase() === "demo-admin@bechedaw.example"
+  const demo = login ? /^demo-(admin|buyer|seller)@bechedaw\.example$/i.test(body.email.trim())
     : sessionStorage.getItem("demoAdmin") === "yes";
   const preview = demo && (secure || path.startsWith("auth/")) && path !== "auth/sign-up/email";
   let headers = { "Content-Type": "application/json" };

@@ -23,6 +23,7 @@ export default function Cards({ data, me, run }) {
               </div>
             </a>
             <button
+              disabled={me?._id === "preview"}
               aria-label="Save listing"
               aria-pressed={!!me?.wishlist?.includes(x._id)}
               onClick={() =>
